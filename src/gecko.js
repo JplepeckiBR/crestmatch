@@ -60,7 +60,7 @@ function geckoSVG(animal, uid, crop){
   for(let i=0;i<9;i++){ const y=46+i*8, x=88-Math.sin(i/8*Math.PI)*2 - (i<2?0:i*.8); crest+=`<path d="M${x},${y} l-7,3 l7,3 Z M${240-x},${y} l7,3 l-7,3 Z" fill="${mix(base,pat,.5)}"/>`; }
   const eyes=[96,144].map(x=>`<ellipse cx="${x}" cy="58" rx="10" ry="9" fill="${ax?'#8a8a86':'#a2702c'}"/><ellipse cx="${x}" cy="58" rx="2" ry="7" fill="#120d0a"/><circle cx="${x-3}" cy="55" r="1.8" fill="#fff" opacity=".8"/>`).join('');
   const bg = mix(ax?grey(PAL[animal.base]?.[1]||'#ccc'):(PAL[animal.base]||PAL.buckskin)[1], '#f5f1e8', .72);
-  return `<svg viewBox="${crop?'45 18 150 150':'0 0 240 320'}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of ${animal.name}">
+  return `<svg viewBox="${({1:'45 18 150 150',head:'52 10 136 140',body:'58 78 124 175',tail:'95 190 125 120'})[crop]||'0 0 240 320'}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of ${animal.name}">
     <defs><clipPath id="${id}c">${sil}</clipPath>
       <radialGradient id="${id}bg" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="${mix(bg,'#fff',.4)}"/><stop offset="1" stop-color="${mix(bg,'#000',.12)}"/></radialGradient>
       <linearGradient id="${id}sh" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".25" stop-color="#000" stop-opacity="0"/><stop offset=".75" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient></defs>

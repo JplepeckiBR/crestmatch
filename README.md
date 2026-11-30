@@ -13,12 +13,18 @@ Open `index.html` in a browser. Everything else is in `src/`, and `python build.
 4. **Project:** swipe-matching. Genes are binary hard filters, and taste (polygenic look) is the swipe.
 5. **Steps (5):** data model + seeds → filters → swipe deck + requests → offspring preview → shortlist + choose.
 
+## Profiles
+- **Photos:** every profile has a gallery. Tap the card edges or press space to flip through it. You can add real photos to your own geckos and to every ancestor and offspring in their tree. They're resized in the browser and kept in localStorage.
+- **Lineage:** a family tree back to great-grandparents, plus past offspring. Demo pedigrees are generated so that every parent pair can genetically produce its child (`tests/test_lineage.js`), with no Lilly × Lilly pairs and no Super Cappuccino ancestors.
+- **Health:** fecal tests, vet exam, a closed-collection date and weight trend give one of three statuses: *Health cleared*, *Needs check* or *Health risk*. Risks are hidden by default. Owners are more likely to decline when *your* gecko isn't cleared, and choosing a partner requires a pre-contact checklist.
+
 ## What's real vs. fake
 - **Real:** the genetics. The engine comes from `crested_gecko_planner` (Lilly White, Cappuccino/Sable, Axanthic,
   Phantom, Soft Scale). Odds are per laid egg. Lilly × Lilly pairings are auto-blocked because the super form is lethal.
-- **Fake:** listings, breeders and photos (procedural SVG), plus owner responses, which are simulated in a few seconds at about a 70% accept rate.
+- **Fake:** listings, breeders, pedigrees, health records and listing photos (procedural SVG illustrations, four views per animal), plus owner responses, which are simulated in a few seconds at about a 70% accept rate.
   State lives in localStorage.
 
 ## Tests
     node tests/test_match.js
+    node tests/test_lineage.js
     python build.py && python tests/e2e/flow.py   # screenshots -> /tmp/shots

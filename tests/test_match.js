@@ -22,4 +22,15 @@ check('target Sable Axanthic from a non-carrier female is 0% with every male (ne
 const f5=M.DEFAULT_FILTERS(); f5.target.cs='S+'; r=M.candidatesFor(sable,ctx.L,f5);
 check('target Sable: 50% with a non-Sable male', Math.abs(r.shown.find(x=>x.l.name==='Graphite').ev.odds-.5)<1e-9);
 check('gene label', M.geneLabel({cs:{'S+':1},ax:{'a+':.66,'++':.34}}).join(' | ')==='Sable | 66% poss het Axanthic');
+// health
+const byName=n=>ctx.L.find(l=>l.name===n);
+check('Slate: two vet negatives, closed collection -> cleared', M.healthStatus(byName('Slate').health).level==='cleared');
+check('Kestrel: pinworms 21 days ago -> risk', M.healthStatus(byName('Kestrel').health).level==='risk');
+check('Pewter: positive elsewhere in collection -> risk', M.healthStatus(byName('Pewter').health).level==='risk');
+check('Rook: no record -> check', M.healthStatus(byName('Rook').health).level==='check');
+check('default filter hides risks', !M.candidatesFor(ctx.ME[0],ctx.L,M.DEFAULT_FILTERS()).shown.some(x=>['Kestrel','Pewter','Tangerine'].includes(x.l.name)));
+const fc=M.DEFAULT_FILTERS(); fc.health='cleared';
+check('cleared-only shows only cleared', M.candidatesFor(ctx.ME[0],ctx.L,fc).shown.every(x=>M.healthStatus(x.l.health).level==='cleared'));
+const st=M.healthStatus(ctx.ME[0].health, Date.parse('2026-11-30'));
+check('my Sable Lilly: arriving Dec 1 -> quarantine gap', st.level==='check' && st.gaps.some(g=>g.includes('quarantine')));
 process.exit(fail?1:0);

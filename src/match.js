@@ -26,7 +26,33 @@ function geneOk(genes,id,want){
   return true;
 }
 
-const DEFAULT_FILTERS = () => ({ genes:{lw:'any',cs:'any',ax:'any',ph:'any',ss:'any'}, traits:{}, terms:{pick:false,loan:false},
+// ---------- health screening ----------
+// cleared: two vet-run negative fecals (latest <=45 d, 2+ weeks apart), vet exam <=12 mo, closed collection 60+ d, weight not dropping
+// risk: any positive fecal in 6 months, a positive elsewhere in the collection, or weight loss
+const DAY=864e5;
+function healthStatus(h, now=Date.now()){
+  const ago = iso => Math.round((now-Date.parse(iso))/DAY);
+  const risks=[], gaps=[];
+  if(!h) return {level:'check', risks, gaps:['No health record'], label:'No record'};
+  const fec=[...(h.fecals||[])].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));
+  for(const f of fec) if(f.result==='positive' && ago(f.date)<=180) risks.push(`${f.organism||'Parasites'} found ${ago(f.date)} days ago`);
+  if(h.collectionPositive) risks.push('Parasite positive elsewhere in their collection this year');
+  if(h.weightTrend==='losing') risks.push('Losing weight');
+  const neg=fec.filter(f=>f.result==='negative');
+  if(!neg.length) gaps.push('No fecal test on file');
+  else {
+    if(ago(neg[0].date)>45) gaps.push(`Last fecal ${ago(neg[0].date)} days ago`);
+    const second=neg.find(f=>Date.parse(neg[0].date)-Date.parse(f.date)>=14*DAY && ago(f.date)<=120);
+    if(!second) gaps.push('Only one recent negative fecal');
+    if(neg.slice(0,2).some(f=>f.by!=='vet')) gaps.push('Fecals are self-reported');
+  }
+  if(!h.vetExam || ago(h.vetExam)>365) gaps.push('No vet exam in the last 12 months');
+  if(h.lastAddition){ const d=ago(h.lastAddition); if(d<60) gaps.push(d<0?`New animal arriving in ${-d} day${d===-1?'':'s'}: quarantine resets`:`New animal added ${d} days ago (quarantine)`); }
+  const level = risks.length?'risk':gaps.length?'check':'cleared';
+  return {level, risks, gaps, label:{risk:'Health risk',check:'Needs check',cleared:'Health cleared'}[level]};
+}
+
+const DEFAULT_FILTERS = () => ({ health:'norisk', genes:{lw:'any',cs:'any',ax:'any',ph:'any',ss:'any'}, traits:{}, terms:{pick:false,loan:false},
   minWeight:{M:35,F:40}, maxMiles:250, shipping:true, provenOnly:false, target:{lw:null,cs:null,ax:null,ph:null,ss:null} });
 
 function passes(l, f){
@@ -37,6 +63,7 @@ function passes(l, f){
   const mw=typeof f.minWeight==='object'?f.minWeight[l.sex]:f.minWeight; if(l.weight < (mw||0)) return false;
   if(l.miles > f.maxMiles && !(f.shipping && l.ships)) return false;
   if(f.provenOnly && !l.proven) return false;
+  if(f.health && f.health!=='any'){ const lv=healthStatus(l.health).level; if(lv==='risk') return false; if(f.health==='cleared' && lv!=='cleared') return false; }
   return true;
 }
 
@@ -81,4 +108,4 @@ function geneLabel(genes){
   return parts;
 }
 
-if(typeof module!=='undefined') module.exports={GENE_FILTERS,DEFAULT_FILTERS,passes,geneOk,evaluate,candidatesFor,targetOdds,geneLabel};
+if(typeof module!=='undefined') module.exports={healthStatus,GENE_FILTERS,DEFAULT_FILTERS,passes,geneOk,evaluate,candidatesFor,targetOdds,geneLabel};
