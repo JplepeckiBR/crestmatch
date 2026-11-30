@@ -50,7 +50,7 @@ function genePills(l, cls='gene'){
 function bars(e, n=3){
   const top=e.res.classes.slice(0,n);
   const rest=e.res.classes.length-n;
-  return top.map(c=>`<div class="bar"><div><i style="width:${(c.p*100).toFixed(1)}%"></i><span>${esc(c.label)}</span></div><b>${pct(c.p)}</b></div>`).join('')
+  return top.map(c=>`<div class="bar"><div><i style="width:${(c.p*100).toFixed(1)}%"></i><span>${esc(mmLabel(c.label))}</span></div><b>${pct(c.p)}</b></div>`).join('')
     + (rest>0?`<div class="hint" style="color:rgba(255,255,255,.55);margin-top:4px">+${rest} more outcomes · tap ⓘ</div>`:'');
 }
 const goalSet = ()=>Object.values(S.filters.target).some(v=>v!=null);
@@ -68,6 +68,7 @@ function cardHTML(x, depth){
     <div class="stamp like">REQUEST</div><div class="stamp nope">PASS</div>
     <div class="grad"></div>
     <div class="info">
+      <div class="why">${esc(whyLine(l,e).join(' · '))}</div>
       <h2>${esc(l.name)} <small>${l.weight} g · ${Math.floor(l.ageMonths/12)}y ${l.ageMonths%12}m</small></h2>
       <div class="sub">${esc(l.breeder)} · ${esc(where(l))}</div>
       <div class="genes">${genePills(l)}</div>
@@ -79,6 +80,17 @@ function cardHTML(x, depth){
 }
 
 const thumbFull = a => a.photos&&a.photos.length?`<img src="${esc(a.photos[0].src)}" alt="">`:geckoSVG(a,uid());
+
+// one-line reason to swipe right: best outcome, health, proven, distance
+function whyLine(l,e){
+  const out=[];
+  if(e.odds!=null) out.push(e.odds>0?`${pct(e.odds)} ${goalName()} babies`:`Goal needs 2 generations`);
+  else { const c=e.res.classes.find(c=>!/^Normal/.test(c.label)); if(c) out.push(`${pct(c.p)} ${mmLabel(c.label)}`); }
+  const h=healthStatus(l.health); out.push(h.level==='cleared'?'Health cleared':h.level==='risk'?'Health risk':'Health: needs check');
+  if(l.proven) out.push('Proven');
+  out.push(l.miles>S.filters.maxMiles?'Ships':`${l.miles} mi`);
+  return out;
+}
 
 // ---------- views ----------
 function sideHTML(){
@@ -150,7 +162,7 @@ function browseHTML(){
     ${arr.length?`<div class="grid">${arr.map(({l,ev:e})=>{ const r=reqs[l.id];
       return `<button class="tile" data-act="info" data-id="${l.id}"><div class="pic">${thumbFull(l)}<span class="thb">${healthBadge(l.health)}</span>${e.odds!=null?`<span class="pill g">Goal ${pct(e.odds)}</span>`:''}${r?`<span class="stt">${r.status==='pending'?'Requested':r.status==='accepted'?'Accepted':'Declined'}</span>`:''}</div>
       <div class="tb"><div class="nm">${esc(l.name)} <em>${l.sex==='M'?'♂':'♀'} ${l.weight} g</em></div>
-      <div class="gl">${esc(geneLabel(l.genes).join(' · ')||'No tracked genes')}</div><div class="tr">${esc(l.traits.join(', '))}</div>
+      <div class="gl">${esc(mmTitle(l))}</div><div class="tr">${esc(whyLine(l,e).slice(0,2).join(' · '))}</div>
       <div class="by"><span>${esc(l.breeder)}</span><span>${l.miles} mi</span></div></div></button>`;}).join('')}</div>`
     :`<div class="empty" style="max-width:none;aspect-ratio:auto;padding:60px"><div><h4>No animals pass your filters</h4><button class="btn" data-act="resetf">Reset filters</button></div></div>`}</div>`;
 }
@@ -170,7 +182,7 @@ function shortlistHTML(){
   if(ch){ const l=L(ch.lid), e=ev(l);
     return `<div class="list"><div class="panel done"><div class="big">🦎♥🦎</div><h2>${esc(me().name)} × ${esc(l.name)}</h2>
       <p class="lead">${esc(l.breeder)} · ${esc(l.city)} · ${TERM_LABEL[ch.term]}: ${esc(l.terms[ch.term])}</p>
-      <table class="off" style="max-width:420px;margin:0 auto 18px;text-align:left">${e.res.classes.slice(0,5).map(c=>`<tr><td>${esc(c.label)}</td><td>${pct(c.p)}</td></tr>`).join('')}</table>
+      <table class="off" style="max-width:420px;margin:0 auto 18px;text-align:left">${e.res.classes.slice(0,5).map(c=>`<tr><td>${esc(mmLabel(c.label))}</td><td>${pct(c.p)}</td></tr>`).join('')}</table>
       <button class="btn rust" data-act="contact">Message ${esc(l.breeder)}</button> <button class="btn ghost" data-act="unchoose">Change partner</button></div></div>`; }
   return `<div class="list"><h2>Shortlist</h2><p class="lead">Owners who said yes. Rank them, then choose one partner for ${esc(me().name)}.</p>
     ${ranks.length? ranks.map((lid,i)=>{ const l=L(lid), e=ev(l); return `<div class="item"><span class="rank">${i+1}</span><div class="arrows"><button data-act="up" data-i="${i}" ${i?'':'disabled'}>▲</button><button data-act="down" data-i="${i}" ${i<ranks.length-1?'':'disabled'}>▼</button></div>
@@ -186,13 +198,13 @@ function mineHTML(){
       <div class="gr">${LOCI.map(loc=>sel(g,loc)).join('')}<label>Weight (g)<input type="number" value="${g.weight}" data-act="mw" data-id="${g.id}"></label></div>
       <div class="mrow"><button class="chip" data-act="mprof" data-id="${g.id}" data-t="overview">Photos (${(g.photos||[]).length})</button><button class="chip" data-act="mprof" data-id="${g.id}" data-t="lineage">Lineage (${Object.keys(g.lineage||{}).length})</button><button class="chip hbtn" data-act="mprof" data-id="${g.id}" data-t="health">${healthBadge(g.health)}</button></div>
       <button class="btn ${g.id===S.meId?'rust':'ghost'}" data-act="pairfor" data-id="${g.id}">${g.id===S.meId?'Pairing for this one':'Find a partner'}</button></div>`).join('')}</div>
-    <p class="muted" style="margin-top:18px"><button class="reset" data-act="wipe">Reset demo data</button></p></div>`;
+    <div class="row" style="justify-content:flex-start;gap:8px;margin-top:16px"><button class="btn" data-act="addgecko">+ Add a gecko</button><button class="btn ghost" data-act="wipe">Reset to demo geckos</button></div></div>`;
 }
 
 function render(){
   const reqs=bucket('requests'); const accepted=Object.values(reqs).filter(r=>r.status==='accepted').length;
   const tabs=[['swipe','Discover'],['browse','Browse'],['requests','Requests',Object.values(reqs).filter(r=>r.status==='pending').length],['shortlist','Shortlist',accepted],['mine','My geckos']];
-  $('#top').innerHTML = `<div class="logo"><i>🦎</i>CrestMatch</div>
+  $('#top').innerHTML = `<div class="logo"><i>🦎</i>CrestMatch<span class="demo" title="Listings, breeders, health records and pedigrees are fictional. Photos: real geckos, CC-licensed from iNaturalist.">Demo · fictional listings</span></div>
     <nav class="tabs">${tabs.map(([k,t,b])=>`<button class="tab ${S.view===k?'on':''}" data-act="view" data-k="${k}">${t}${b?`<span class="badge">${b}</span>`:''}</button>`).join('')}</nav>
     <label class="for"><span>Pairing for</span><select data-act="me">${S.mine.map(g=>`<option value="${g.id}" ${g.id===S.meId?'selected':''}>${esc(g.name)}</option>`).join('')}</select></label>`;
   const showSide = S.view==='swipe'||S.view==='browse';
@@ -271,9 +283,52 @@ document.addEventListener('click', e=>{
   else if(a==='unchoose'){ delete S.chosen[me().id]; }
   else if(a==='contact'){ toast('Demo: this would open a chat with the breeder', true); return; }
   else if(a==='pairfor'){ S.meId=b.dataset.id; S.view='swipe'; }
-  else if(a==='wipe'){ S=fresh(); }
+  else if(a==='wipe'){ S=fresh(); S.onboarded=true; }
+  else if(a==='addgecko'){ onboard(false); return; }
   else return;
-  save(); render();
+  save(); // ---------- first run: "add your gecko" ----------
+const GENE_PICK = {
+  lw:[['++','No'],['L+','Lilly White']],
+  cs:[['++','None'],['C+','Cappuccino'],['S+','Sable']],
+  ax:[['++','No'],['h50','50% Het'],['h66','66% Het'],['a+','Het'],['aa','Visual']],
+  ph:[['++','No'],['h50','50% Het'],['h66','66% Het'],['p+','Het'],['pp','Visual']],
+  ss:[['++','No'],['s+','Soft Scale']],
+};
+function pickToDist(id,v){ const het={ax:'a+',ph:'p+'}[id];
+  if(v==='h50') return {[het]:.5,'++':.5}; if(v==='h66') return {[het]:2/3,'++':1/3}; return {[v]:1}; }
+function onboard(first){
+  S.onboarded=true; save();
+  const m=modal(`<div class="modal onb" style="grid-template-columns:1fr;max-width:520px"><div class="body">
+    <div class="muted">${first?'Welcome to CrestMatch':'Add a gecko'}</div>
+    <h2 style="font-size:24px">Who are we finding a partner for?</h2>
+    <p class="muted" style="margin:0">30 seconds. Genes are what the odds are based on. If you're not sure about a het, pick “No”, since hets can't be seen.</p>
+    <div class="nf one">
+      <label>Name<input id="ob-name" placeholder="e.g. Pollen" maxlength="40"></label>
+      <label>Sex<select id="ob-sex"><option value="F">Female</option><option value="M">Male</option></select></label>
+      <label>Weight (g)<input id="ob-w" type="number" inputmode="decimal" placeholder="e.g. 42"></label>
+      ${LOCI.map(loc=>`<label>${loc.name}<select data-ob="${loc.id}">${GENE_PICK[loc.id].map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select></label>`).join('')}
+      <label class="wide">Main diet <span class="muted">(optional)</span><input id="ob-diet" placeholder="e.g. Pangea Watermelon + dubias"></label>
+    </div>
+    <label class="addph" style="height:44px;align-self:flex-start">+ Add photos (optional)<input type="file" id="ob-ph" accept="image/*" multiple hidden></label>
+    <div class="muted" id="ob-phn"></div>
+    <div class="foot" style="flex-wrap:wrap"><button class="btn rust" id="ob-go">Start matching</button>${first?'<button class="btn ghost" data-act="close">Skip, explore with demo geckos</button>':'<button class="btn ghost" data-act="close">Cancel</button>'}</div>
+  </div></div>`);
+  let photos=[];
+  m.querySelector('#ob-ph').onchange=e=>readImages(e.target.files).then(ph=>{ photos.push(...ph); m.querySelector('#ob-phn').textContent=`${photos.length} photo${photos.length>1?'s':''} added`; });
+  m.querySelector('#ob-go').onclick=()=>{
+    const name=m.querySelector('#ob-name').value.trim()||'My gecko';
+    const genes={}; m.querySelectorAll('[data-ob]').forEach(sel=>{ if(sel.value!=='++') genes[sel.dataset.ob]=pickToDist(sel.dataset.ob,sel.value); });
+    const diet=m.querySelector('#ob-diet').value.trim();
+    const g={ id:'me-'+Date.now(), name, sex:m.querySelector('#ob-sex').value, weight:+m.querySelector('#ob-w').value||0, ageMonths:0, base:'buckskin',
+      traits:[], genes, photos, note:'Added by you', lineage:{}, offspring:[], diet:{main:diet, insects:[], freq:''},
+      health:{fecals:[], vetExam:null, verified:false, lastAddition:null, weightTrend:'stable', collectionPositive:false, lastMeal:null} };
+    S.mine = first ? [g] : [...S.mine, g]; S.meId=g.id; S.view='swipe'; m.remove();
+    if(!trySave()) return; render(); toast(`Matching for ${name}. Add health records in My geckos to get more yeses.`, true);
+  };
+  setTimeout(()=>m.querySelector('#ob-name').focus(),50);
+}
+render();
+if(!S.onboarded) onboard(true);
 });
 document.addEventListener('click', e=>{ const s=$('#side'); if(s.classList.contains('open') && !e.target.closest('#side') && !e.target.closest('[data-act=openf]')) s.classList.remove('open'); });
 document.addEventListener('change', e=>{
@@ -288,7 +343,49 @@ document.addEventListener('change', e=>{
   else if(a==='mw'){ S.mine.find(x=>x.id===b.dataset.id).weight=+b.value||0; }
   else if(a==='mname'){ S.mine.find(x=>x.id===b.dataset.id).name=b.value||'Unnamed'; }
   else return;
-  save(); render();
+  save(); // ---------- first run: "add your gecko" ----------
+const GENE_PICK = {
+  lw:[['++','No'],['L+','Lilly White']],
+  cs:[['++','None'],['C+','Cappuccino'],['S+','Sable']],
+  ax:[['++','No'],['h50','50% Het'],['h66','66% Het'],['a+','Het'],['aa','Visual']],
+  ph:[['++','No'],['h50','50% Het'],['h66','66% Het'],['p+','Het'],['pp','Visual']],
+  ss:[['++','No'],['s+','Soft Scale']],
+};
+function pickToDist(id,v){ const het={ax:'a+',ph:'p+'}[id];
+  if(v==='h50') return {[het]:.5,'++':.5}; if(v==='h66') return {[het]:2/3,'++':1/3}; return {[v]:1}; }
+function onboard(first){
+  S.onboarded=true; save();
+  const m=modal(`<div class="modal onb" style="grid-template-columns:1fr;max-width:520px"><div class="body">
+    <div class="muted">${first?'Welcome to CrestMatch':'Add a gecko'}</div>
+    <h2 style="font-size:24px">Who are we finding a partner for?</h2>
+    <p class="muted" style="margin:0">30 seconds. Genes are what the odds are based on. If you're not sure about a het, pick “No”, since hets can't be seen.</p>
+    <div class="nf one">
+      <label>Name<input id="ob-name" placeholder="e.g. Pollen" maxlength="40"></label>
+      <label>Sex<select id="ob-sex"><option value="F">Female</option><option value="M">Male</option></select></label>
+      <label>Weight (g)<input id="ob-w" type="number" inputmode="decimal" placeholder="e.g. 42"></label>
+      ${LOCI.map(loc=>`<label>${loc.name}<select data-ob="${loc.id}">${GENE_PICK[loc.id].map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select></label>`).join('')}
+      <label class="wide">Main diet <span class="muted">(optional)</span><input id="ob-diet" placeholder="e.g. Pangea Watermelon + dubias"></label>
+    </div>
+    <label class="addph" style="height:44px;align-self:flex-start">+ Add photos (optional)<input type="file" id="ob-ph" accept="image/*" multiple hidden></label>
+    <div class="muted" id="ob-phn"></div>
+    <div class="foot" style="flex-wrap:wrap"><button class="btn rust" id="ob-go">Start matching</button>${first?'<button class="btn ghost" data-act="close">Skip, explore with demo geckos</button>':'<button class="btn ghost" data-act="close">Cancel</button>'}</div>
+  </div></div>`);
+  let photos=[];
+  m.querySelector('#ob-ph').onchange=e=>readImages(e.target.files).then(ph=>{ photos.push(...ph); m.querySelector('#ob-phn').textContent=`${photos.length} photo${photos.length>1?'s':''} added`; });
+  m.querySelector('#ob-go').onclick=()=>{
+    const name=m.querySelector('#ob-name').value.trim()||'My gecko';
+    const genes={}; m.querySelectorAll('[data-ob]').forEach(sel=>{ if(sel.value!=='++') genes[sel.dataset.ob]=pickToDist(sel.dataset.ob,sel.value); });
+    const diet=m.querySelector('#ob-diet').value.trim();
+    const g={ id:'me-'+Date.now(), name, sex:m.querySelector('#ob-sex').value, weight:+m.querySelector('#ob-w').value||0, ageMonths:0, base:'buckskin',
+      traits:[], genes, photos, note:'Added by you', lineage:{}, offspring:[], diet:{main:diet, insects:[], freq:''},
+      health:{fecals:[], vetExam:null, verified:false, lastAddition:null, weightTrend:'stable', collectionPositive:false, lastMeal:null} };
+    S.mine = first ? [g] : [...S.mine, g]; S.meId=g.id; S.view='swipe'; m.remove();
+    if(!trySave()) return; render(); toast(`Matching for ${name}. Add health records in My geckos to get more yeses.`, true);
+  };
+  setTimeout(()=>m.querySelector('#ob-name').focus(),50);
+}
+render();
+if(!S.onboarded) onboard(true);
 });
 document.addEventListener('input', e=>{ const b=e.target; if(b.dataset.act==='weight') $('#wv').textContent=b.value+' g'; if(b.dataset.act==='miles') $('#mv').textContent=b.value+' mi'; });
 document.addEventListener('keydown', e=>{
@@ -300,4 +397,46 @@ document.addEventListener('keydown', e=>{
   else if(e.key===' '){ const c=topCard(); if(c){ e.preventDefault(); stepGal(c.querySelector('.gal'),1);} }
   else if(e.key==='z'||e.key==='Z') undo();
 });
+// ---------- first run: "add your gecko" ----------
+const GENE_PICK = {
+  lw:[['++','No'],['L+','Lilly White']],
+  cs:[['++','None'],['C+','Cappuccino'],['S+','Sable']],
+  ax:[['++','No'],['h50','50% Het'],['h66','66% Het'],['a+','Het'],['aa','Visual']],
+  ph:[['++','No'],['h50','50% Het'],['h66','66% Het'],['p+','Het'],['pp','Visual']],
+  ss:[['++','No'],['s+','Soft Scale']],
+};
+function pickToDist(id,v){ const het={ax:'a+',ph:'p+'}[id];
+  if(v==='h50') return {[het]:.5,'++':.5}; if(v==='h66') return {[het]:2/3,'++':1/3}; return {[v]:1}; }
+function onboard(first){
+  S.onboarded=true; save();
+  const m=modal(`<div class="modal onb" style="grid-template-columns:1fr;max-width:520px"><div class="body">
+    <div class="muted">${first?'Welcome to CrestMatch':'Add a gecko'}</div>
+    <h2 style="font-size:24px">Who are we finding a partner for?</h2>
+    <p class="muted" style="margin:0">30 seconds. Genes are what the odds are based on. If you're not sure about a het, pick “No”, since hets can't be seen.</p>
+    <div class="nf one">
+      <label>Name<input id="ob-name" placeholder="e.g. Pollen" maxlength="40"></label>
+      <label>Sex<select id="ob-sex"><option value="F">Female</option><option value="M">Male</option></select></label>
+      <label>Weight (g)<input id="ob-w" type="number" inputmode="decimal" placeholder="e.g. 42"></label>
+      ${LOCI.map(loc=>`<label>${loc.name}<select data-ob="${loc.id}">${GENE_PICK[loc.id].map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select></label>`).join('')}
+      <label class="wide">Main diet <span class="muted">(optional)</span><input id="ob-diet" placeholder="e.g. Pangea Watermelon + dubias"></label>
+    </div>
+    <label class="addph" style="height:44px;align-self:flex-start">+ Add photos (optional)<input type="file" id="ob-ph" accept="image/*" multiple hidden></label>
+    <div class="muted" id="ob-phn"></div>
+    <div class="foot" style="flex-wrap:wrap"><button class="btn rust" id="ob-go">Start matching</button>${first?'<button class="btn ghost" data-act="close">Skip, explore with demo geckos</button>':'<button class="btn ghost" data-act="close">Cancel</button>'}</div>
+  </div></div>`);
+  let photos=[];
+  m.querySelector('#ob-ph').onchange=e=>readImages(e.target.files).then(ph=>{ photos.push(...ph); m.querySelector('#ob-phn').textContent=`${photos.length} photo${photos.length>1?'s':''} added`; });
+  m.querySelector('#ob-go').onclick=()=>{
+    const name=m.querySelector('#ob-name').value.trim()||'My gecko';
+    const genes={}; m.querySelectorAll('[data-ob]').forEach(sel=>{ if(sel.value!=='++') genes[sel.dataset.ob]=pickToDist(sel.dataset.ob,sel.value); });
+    const diet=m.querySelector('#ob-diet').value.trim();
+    const g={ id:'me-'+Date.now(), name, sex:m.querySelector('#ob-sex').value, weight:+m.querySelector('#ob-w').value||0, ageMonths:0, base:'buckskin',
+      traits:[], genes, photos, note:'Added by you', lineage:{}, offspring:[], diet:{main:diet, insects:[], freq:''},
+      health:{fecals:[], vetExam:null, verified:false, lastAddition:null, weightTrend:'stable', collectionPositive:false, lastMeal:null} };
+    S.mine = first ? [g] : [...S.mine, g]; S.meId=g.id; S.view='swipe'; m.remove();
+    if(!trySave()) return; render(); toast(`Matching for ${name}. Add health records in My geckos to get more yeses.`, true);
+  };
+  setTimeout(()=>m.querySelector('#ob-name').focus(),50);
+}
 render();
+if(!S.onboarded) onboard(true);

@@ -2,14 +2,14 @@
 // Genes use the planner engine's format: {locusId: {genotype: probability}}
 const MY_GECKOS = [
   { id:'me-sable', name:'Sable Lilly female', sex:'F', weight:44, ageMonths:30, base:'buckskin',
-    traits:['Harlequin'], genes:{lw:{'L+':1}, cs:{'S+':1}}, photos:[], health:{fecals:[], vetExam:null, verified:false, lastAddition:'2026-12-01', weightTrend:'stable', collectionPositive:false}, lineage:{}, offspring:[], note:'Troy\'s Geckos, arriving Dec 1' },
+    traits:['Harlequin'], genes:{lw:{'L+':1}, cs:{'S+':1}}, photos:[], health:{fecals:[], vetExam:null, verified:false, lastAddition:'2026-12-01', weightTrend:'stable', collectionPositive:false}, diet:{main:'Repashy Crested Gecko MRP', insects:['Crickets'], freq:''}, lineage:{}, offspring:[], note:'Troy\'s Geckos, arriving Dec 1' },
   { id:'me-yellow', name:'Pollen', sex:'F', weight:47, ageMonths:30, base:'yellow',
-    traits:['Flame'], genes:{}, photos:[], health:{fecals:[], vetExam:null, verified:false, lastAddition:'2026-12-01', weightTrend:'stable', collectionPositive:false}, lineage:{}, offspring:[], note:'Yellow female, expo pair, Crested Gecko Queen line' },
+    traits:['Flame'], genes:{}, photos:[], health:{fecals:[], vetExam:null, verified:false, lastAddition:'2026-12-01', weightTrend:'stable', collectionPositive:false}, diet:{main:'Repashy Crested Gecko MRP', insects:['Crickets'], freq:''}, lineage:{}, offspring:[], note:'Yellow female, expo pair, Crested Gecko Queen line' },
   { id:'me-charcoal', name:'Capacitor', sex:'M', weight:38, ageMonths:30, base:'charcoal',
-    traits:['Patternless'], genes:{}, photos:[], health:{fecals:[], vetExam:null, verified:false, lastAddition:'2026-12-01', weightTrend:'stable', collectionPositive:false}, lineage:{s:{name:'Sire (name unknown)', morph:'Charcoal', breeder:'First Class Geckos', sex:'M', base:'charcoal', traits:[], genes:{}, photos:[], seed:11}, d:{name:'Dam (name unknown)', morph:'Charcoal', breeder:'First Class Geckos', sex:'F', base:'charcoal', traits:[], genes:{}, photos:[], seed:12}}, offspring:[], note:'Charcoal male, expo pair (Charcoal is polygenic, not predicted)' },
+    traits:['Patternless'], genes:{}, photos:[], health:{fecals:[], vetExam:null, verified:false, lastAddition:'2026-12-01', weightTrend:'stable', collectionPositive:false}, diet:{main:'Repashy Crested Gecko MRP', insects:['Crickets'], freq:''}, lineage:{s:{name:'Sire (name unknown)', morph:'Charcoal', breeder:'First Class Geckos', sex:'M', base:'charcoal', traits:[], genes:{}, photos:[], seed:11}, d:{name:'Dam (name unknown)', morph:'Charcoal', breeder:'First Class Geckos', sex:'F', base:'charcoal', traits:[], genes:{}, photos:[], seed:12}}, offspring:[], note:'Charcoal male, expo pair (Charcoal is polygenic, not predicted)' },
 ];
 
-const TRAITS = ['Tricolor','Harlequin','Extreme Harlequin','Pinstripe','Dalmatian','Flame','Bicolor','Patternless','Brindle','Portholes','White Wall','Drippy Dorsal'];
+const TRAITS = ['Tricolor','Harlequin','Extreme Harlequin','Pinstripe','Dalmatian','Super Dalmatian','Flame','Tiger','Bicolor','Patternless','Brindle','Portholes','Snowflake','White Wall','Drippy Dorsal'];
 
 const BREEDERS = [
   ['Mossline Geckos','Worcester, MA',47,true],['Tidepool Reptiles','Providence, RI',50,true],
@@ -63,10 +63,17 @@ function healthFrom(h){ const [f1,f2,res,vetMo,ver,closed,trend,colPos]=h; const
   if(f2!=null) fecals.push({date:_iso(f2), result:'negative', organism:'', by:ver?'vet':'self'});
   return {fecals, vetExam:vetMo==null?null:_iso(vetMo*30), verified:!!ver, lastAddition:_iso(closed), weightTrend:trend, collectionPositive:!!colPos}; }
 
+// Diet: what each animal is used to eating (matters most for loans: a gecko in a new home can refuse unfamiliar food)
+const DIETS=['Pangea Fruit Mix Complete (Watermelon)','Repashy Crested Gecko MRP (Classic)','Pangea Fruit Mix with Insects','Repashy Grubs \'N\' Fruit','Pangea Fruit Mix Complete (Banana Apricot)','Pangea Fig & Insects'];
+const INSECTS=[['Dubia roaches'],['Crickets'],['Dubia roaches','Black soldier fly larvae'],['Crickets','Dubia roaches'],[]];
+const FREQ=['Diet 3×/week, insects 1×/week','Diet every other day, insects weekly','Diet 3×/week, no live insects','Diet daily (fresh), insects 2×/week'];
+const LAST_MEAL={Tangerine:18, Paprika:9, Rook:1, Fennel:2};
+function dietFor(name,seed){ const ins=INSECTS[(seed>>3)%INSECTS.length]; return {main:DIETS[seed%DIETS.length], insects:ins, freq:ins.length?FREQ[(seed>>5)%FREQ.length]:'Diet 3×/week, no live insects'}; }
+
 const LISTINGS = RAW.map((r,i)=>{
   const [name,sex,weight,ageMonths,proven,bi,base,traits,genes,terms,lineage]=r;
   const b=BREEDERS[bi];
   const ph=(typeof PHOTO_SET!=='undefined'&&PHOTO_SET[name])||{};
   return {id:'l'+i, name, sex, weight, ageMonths, proven, breeder:b[0], city:b[1], miles:b[2], ships:b[3],
-    base:ph.base||base, traits:ph.traits||traits, genes, terms, lineage, seed:i*7919+13, health:healthFrom(HEALTH[name]), photos:ph.photos||[]};
+    base:ph.base||base, traits:ph.traits||traits, genes, terms, lineage, seed:i*7919+13, health:{...healthFrom(HEALTH[name]), lastMeal:_iso(LAST_MEAL[name]??(1+(i*7)%4))}, diet:dietFor(name,i*7919+13), photos:ph.photos||[]};
 });

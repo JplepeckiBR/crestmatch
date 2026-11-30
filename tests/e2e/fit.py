@@ -23,6 +23,8 @@ with sync_playwright() as p:
             r = pg.evaluate(CHECK, w)
             if r["wide"] > 0: fails.append(f"{w}x{h} {where}: page is {r['wide']}px wider than the screen")
             if phone and r["small"]: fails.append(f"{w}x{h} {where}: {r['small']} inputs under 16px (iOS auto-zoom)")
+        check("first-run setup")
+        pg.click(".onb [data-act=close]"); pg.wait_for_timeout(200)
         check("discover")
         btn = pg.evaluate("() => document.querySelector('.actions').getBoundingClientRect().bottom")
         if btn > h: fails.append(f"{w}x{h} discover: swipe buttons {int(btn - h)}px below the screen")

@@ -13,7 +13,17 @@ with sync_playwright() as p:
         pg = b.new_page(viewport=vp)
         pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.on("console", lambda m: m.type == "error" and errs.append(m.text))
-        pg.goto(page_url); pg.evaluate("localStorage.clear()"); pg.reload()
+        pg.goto(page_url); pg.evaluate("localStorage.clear()"); pg.reload(); pg.wait_for_timeout(200)
+        shot(pg, f"{name}-00-onboarding")
+        if name == "desk":   # skip path: demo geckos
+            pg.click(".onb [data-act=close]")
+        else:                # add-your-gecko path
+            pg.fill("#ob-name", "Test Female"); pg.select_option("#ob-sex", "F"); pg.fill("#ob-w", "45")
+            pg.select_option("[data-ob=lw]", "L+"); pg.select_option("[data-ob=ax]", "h66")
+            pg.set_input_files("#ob-ph", photo); pg.wait_for_timeout(500)
+            pg.click("#ob-go"); pg.wait_for_timeout(300)
+            assert "Test Female" in pg.inner_text("#top"), "new gecko not selected"
+            assert pg.locator(".blockbar").count() == 1, "Lilly White female should hide Lilly males"
         # flip photo by tapping right edge of the card
         box = pg.locator("#deck .card").last.bounding_box()
         pg.mouse.click(box["x"] + box["width"] * .9, box["y"] + 150); pg.wait_for_timeout(250)

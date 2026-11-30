@@ -3,11 +3,11 @@
 const _E = (typeof module!=='undefined' && typeof LOCI==='undefined') ? require('./engine.js') : {LOCI, cross, vis};
 
 const GENE_FILTERS = {
-  lw:{label:'Lilly White', opts:[['any','Any'],['vis','Lilly White'],['no','Not Lilly']]},
+  lw:{label:'Lilly White', opts:[['any','Any'],['vis','Lilly White'],['no','No Lilly']]},
   cs:{label:'Cappuccino / Sable', opts:[['any','Any'],['C+','Cappuccino'],['S+','Sable'],['no','Neither']]},
-  ax:{label:'Axanthic', opts:[['any','Any'],['vis','Visual'],['het','Het only'],['no','Not visual']]},
-  ph:{label:'Phantom', opts:[['any','Any'],['vis','Visual'],['het','Het only'],['no','Not visual']]},
-  ss:{label:'Soft Scale', opts:[['any','Any'],['vis','Soft Scale'],['no','Not Soft Scale']]},
+  ax:{label:'Axanthic', opts:[['any','Any'],['vis','Visual'],['het','Het / Pos Het'],['no','Not visual']]},
+  ph:{label:'Phantom', opts:[['any','Any'],['vis','Visual'],['het','Het / Pos Het'],['no','Not visual']]},
+  ss:{label:'Soft Scale', opts:[['any','Any'],['vis','Soft Scale'],['no','No']]},
 };
 const VISUAL = {lw:'L+', ax:'aa', ph:'pp', ss:'s+'};
 const locOf = id => _E.LOCI.find(l=>l.id===id);
@@ -31,7 +31,8 @@ function geneOk(genes,id,want){
 // risk: any positive fecal in 6 months, a positive elsewhere in the collection, or weight loss
 const DAY=864e5;
 function healthStatus(h, now=Date.now()){
-  const ago = iso => Math.round((now-Date.parse(iso))/DAY);
+  const today = new Date(now - new Date(now).getTimezoneOffset()*6e4).toISOString().slice(0,10);
+  const ago = iso => Math.round((Date.parse(today)-Date.parse(iso))/DAY);   // whole calendar days, local time
   const risks=[], gaps=[];
   if(!h) return {level:'check', risks, gaps:['No health record'], label:'No record'};
   const fec=[...(h.fecals||[])].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));
@@ -47,6 +48,7 @@ function healthStatus(h, now=Date.now()){
     if(neg.slice(0,2).some(f=>f.by!=='vet')) gaps.push('Fecals are self-reported');
   }
   if(!h.vetExam || ago(h.vetExam)>365) gaps.push('No vet exam in the last 12 months');
+  if(h.lastMeal){ const d=ago(h.lastMeal); if(d>=14) gaps.push(`Not eating: last meal ${d} days ago`); }
   if(h.lastAddition){ const d=ago(h.lastAddition); if(d<60) gaps.push(d<0?`New animal arriving in ${-d} day${d===-1?'':'s'}: quarantine resets`:`New animal added ${d} days ago (quarantine)`); }
   const level = risks.length?'risk':gaps.length?'check':'cleared';
   return {level, risks, gaps, label:{risk:'Health risk',check:'Needs check',cleared:'Health cleared'}[level]};
@@ -94,18 +96,27 @@ function candidatesFor(me, listings, f){
   return {shown, blocked};
 }
 
+// MorphMarket vocabulary: "Het Axanthic", "66% Het Axanthic", Frappuccino = Cappuccino + Lilly White, Melanistic = Super Cappuccino
+function mmLabel(label){
+  return String(label).replace(/Lilly White Cappuccino/g,'Frappuccino').replace(/Super Cappuccino/g,'Melanistic')
+    .replace(/Luwak \(Capp × Sable\)/g,'Luwak (Cappuccino × Sable)').replace(/Normal \(no tracked genes\)/g,'Normal (no tracked genes)');
+}
 function geneLabel(genes){
-  const parts=[];
+  const parts=[], hets=[];
   for(const loc of _E.LOCI){
     const d=distOf(genes,loc.id);
     const entries=Object.entries(d).filter(([,p])=>p>0);
     const visual=entries.filter(([g])=>_E.vis(loc,g)!=='++');
     if(visual.length && visual.reduce((s,[,p])=>s+p,0)>0.999){ parts.push(loc.pheno[visual[0][0]]); continue; }
     const carry=pCarry(genes,loc.id);
-    if(carry>0.999) parts.push(`100% het ${loc.name}`);
-    else if(carry>0) parts.push(`${Math.round(carry*100)}% poss het ${loc.name}`);
+    if(carry>0.999) hets.push(`Het ${loc.name}`);
+    else if(carry>0) hets.push(`${Math.round(carry*100)}% Het ${loc.name}`);
   }
-  return parts;
+  const vis = parts.length ? [mmLabel(parts.join(' '))] : [];
+  return [...vis, ...hets];
 }
+// MorphMarket-style listing title: genes, then traits, then hets
+function mmTitle(a){ const g=geneLabel(a.genes||{}); const vis=g.filter(x=>!/Het /.test(x)), het=g.filter(x=>/Het /.test(x));
+  return [...vis, ...(a.traits||[]), ...het].join(' ') || 'Normal'; }
 
-if(typeof module!=='undefined') module.exports={healthStatus,GENE_FILTERS,DEFAULT_FILTERS,passes,geneOk,evaluate,candidatesFor,targetOdds,geneLabel};
+if(typeof module!=='undefined') module.exports={mmLabel,mmTitle,healthStatus,GENE_FILTERS,DEFAULT_FILTERS,passes,geneOk,evaluate,candidatesFor,targetOdds,geneLabel};

@@ -6,13 +6,17 @@
 
 ![Discover](media/discover.png)
 
-> Clickable prototype. Listings, breeders, health records and pedigrees are fictional, and owner replies are simulated.
+> Clickable prototype, labelled **Demo** in the app. Listings, breeders, health records and pedigrees are fictional, and owner replies are simulated.
 > The photos are real captive crested geckos, Creative Commons licensed from iNaturalist (see [CREDITS.md](CREDITS.md)).
 
 ## What it does
 
 | | |
 |---|---|
+| **First run** | A 30-second "who are we finding a partner for?" setup, or skip to explore with the demo geckos. |
+| **Why this match** | Every card opens with one line, e.g. *25% Frappuccino · Health cleared · Proven · 47 mi*. |
+| **MorphMarket's vocabulary** | Het / 66% Het, Frappuccino (Cappuccino + Lilly White), Melanistic (Super Cappuccino), and listing titles in MorphMarket's order. |
+| **Diet** | Main diet, live insects, how often and last meal. No meal for 14+ days flags the animal as *Needs check*. |
 | **Genetic hard filters** | Lilly White, Cappuccino/Sable, Axanthic, Phantom and Soft Scale, each as any / visual / het only / not. Traits like Tricolor or Harlequin are chips: tap once to require, twice to exclude. |
 | **Lethal-pair blocking** | Pairing for a Lilly White hides every Lilly White partner, because Lilly × Lilly loses 25% of eggs to the lethal super form. The app says who it hid and why. |
 | **Offspring odds** | Every card shows the babies with *your* gecko, per laid egg. This uses the engine from [crested_gecko_planner](https://github.com/JplepeckiBR/crested_gecko_planner). Set a breeding goal and the deck is ranked by the share of eggs that hit it. |

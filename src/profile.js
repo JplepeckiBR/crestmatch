@@ -24,6 +24,10 @@ function stepGal(el,dir,to){
   const cap=box.querySelector(':scope > .cap'); if(cap && cap.dataset.src){ const a=cap.dataset.src==='mine'?S.mine.find(g=>g.id===cap.dataset.id):L(cap.dataset.id); if(a) cap.innerHTML=capHTML(photoList(a),GI[k]); }
 }
 function healthBadge(h){ const st=healthStatus(h); return `<span class="hb ${st.level}">${st.label}</span>`; }
+const todayISO = () => { const t=new Date(); return new Date(t.getTime()-t.getTimezoneOffset()*6e4).toISOString().slice(0,10); };
+const agoTxt = iso => { const d=Math.round((Date.parse(todayISO())-Date.parse(iso))/864e5); return d<=0?'today':d===1?'yesterday':`${d} days ago`; };
+const dietLine = a => { const d=a.diet||{}; const bits=[d.main, (d.insects||[]).length?`+ ${d.insects.join(', ').toLowerCase()}`:''].filter(Boolean).join(' ');
+  const lm=a.health?.lastMeal; return (bits||'Not set') + (lm?` · ate ${agoTxt(lm)}`:''); };
 const fmtDate = iso => iso ? new Date(iso+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) : '—';
 
 // resize uploads so a few dozen photos fit in browser storage
@@ -41,7 +45,7 @@ const GENS=[[''],['s','d'],['ss','sd','ds','dd'],['sss','ssd','sds','sdd','dss',
 function relName(p){ if(!p) return 'This gecko'; const last=p.slice(-1)==='s'?'sire':'dam';
   if(p.length===1) return last==='sire'?'Sire':'Dam';
   return `${p[0]==='s'?'Paternal':'Maternal'} ${p.length===2?'grand':'great-grand'}${last}`; }
-const morphOf = n => n.morph || (n.manual ? 'Morph not set' : '') || n.label || geneLabel(n.genes||{}).join(' ') || 'Normal (no tracked genes)';
+const morphOf = n => n.morph || (n.manual ? 'Morph not set' : '') || (n.label && mmLabel(n.label)) || geneLabel(n.genes||{}).join(' ') || 'Normal (no tracked genes)';
 function treeHTML(nodes, sel, editable){
   const COLW=172, GAP=30, ROWH=52, H=8*ROWH, NH=42, W=4*COLW+3*GAP;
   const pos=(g,i)=>({x:g*(COLW+GAP), y:(i+.5)*(H/2**g)-NH/2});
@@ -83,10 +87,11 @@ function openProfile(kind, id, opts={}){
         <dl class="kv"><dt>Sex · weight</dt><dd>${a.sex==='M'?'Male':'Female'} · ${a.weight} g</dd>
           ${mine?`<dt>Notes</dt><dd>${esc(a.note||'—')}</dd>`:`<dt>Age</dt><dd>${Math.floor(a.ageMonths/12)} y ${a.ageMonths%12} m</dd><dt>Proven</dt><dd>${a.proven?`Yes · ${lin.offspring.length} offspring on record`:'Not yet'}</dd><dt>Breeder</dt><dd>${esc(a.breeder)} · ${esc(a.city)} · ${a.miles} mi${a.ships?' · ships':' · pickup only'}</dd>`}
           <dt>Lineage</dt><dd><button class="lnk" data-p="tab" data-t="lineage">${sire?esc(sire.name):'Unknown'} × ${dam?esc(dam.name):'Unknown'} · family tree →</button></dd>
+          <dt>Diet</dt><dd><button class="lnk" data-p="tab" data-t="health">${esc(dietLine(a))} →</button></dd>
           <dt>Health</dt><dd><button class="lnk" data-p="tab" data-t="health">${healthBadge(a.health)} ${esc((st.risks[0]||st.gaps[0]||'All checks passed'))} →</button></dd>
           ${mine?'':Object.entries(a.terms).map(([k,v])=>`<dt>${TERM_LABEL[k]}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
         ${mine?'':`<div><div class="sect" style="margin-top:0">Babies with ${esc(me().name)} · per laid egg</div>
-          <table class="off">${e.res.classes.map(c=>`<tr><td>${esc(c.label)}${c.hetNotes.length?`<br><small>${c.hetNotes.map(h=>`${pct(h.p)} poss het ${h.name}`).join(', ')}</small>`:''}</td><td>${pct(c.p)}</td></tr>`).join('')}
+          <table class="off">${e.res.classes.map(c=>`<tr><td>${esc(mmLabel(c.label))}${c.hetNotes.length?`<br><small>${c.hetNotes.map(h=>`${pct(h.p)} Het ${h.name}`).join(', ')}</small>`:''}</td><td>${pct(c.p)}</td></tr>`).join('')}
           ${e.lethal?`<tr><td style="color:var(--nope)">Lethal Super Lilly (dies in egg)</td><td style="color:var(--nope)">${pct(e.lethal)}</td></tr>`:''}</table>
           ${e.odds!=null?`<div class="hint">Goal (${esc(goalName())}): <b>${pct(e.odds)}</b> of eggs</div>`:''}</div>
           ${e.warns.map(w=>`<div class="warn">⚠ ${esc(w)}</div>`).join('')}
@@ -149,6 +154,14 @@ function openProfile(kind, id, opts={}){
           <label class="tg"><input type="checkbox" data-hk="collectionPositive" ${h.collectionPositive?'checked':''}> A parasite was found elsewhere in my collection this year</label>`
         :`<dl class="kv"><dt>Vet exam</dt><dd>${fmtDate(h.vetExam)}</dd><dt>Records</dt><dd>${h.verified?'Vet documents on file':'Owner-reported only'}</dd>
           <dt>Last new animal</dt><dd>${fmtDate(h.lastAddition)}</dd><dt>Weight</dt><dd>${esc(h.weightTrend||'—')}</dd><dt>Collection</dt><dd>${h.collectionPositive?'<span style="color:var(--nope)">Positive case this year</span>':'No positives reported'}</dd></dl>`}</div></div>
+      <div class="sect">Diet & feeding</div>
+      ${mine?`<div class="nf"><label>Main diet<input data-dk="main" value="${esc(a.diet?.main||'')}" placeholder="e.g. Pangea Watermelon, Repashy MRP"></label>
+          <label>Live insects<input data-dk="insects" value="${esc((a.diet?.insects||[]).join(', '))}" placeholder="e.g. Dubia roaches, Crickets"></label>
+          <label>How often<input data-dk="freq" value="${esc(a.diet?.freq||'')}" placeholder="e.g. Diet 3×/week, insects weekly"></label>
+          <label>Last meal<input type="date" data-hk="lastMeal" value="${h.lastMeal||''}"></label></div>`
+        :`<dl class="kv"><dt>Main diet</dt><dd>${esc(a.diet?.main||'—')}</dd><dt>Live insects</dt><dd>${esc((a.diet?.insects||[]).join(', ')||'None')}</dd>
+          <dt>How often</dt><dd>${esc(a.diet?.freq||'—')}</dd><dt>Last meal</dt><dd>${h.lastMeal?`${fmtDate(h.lastMeal)} (${agoTxt(h.lastMeal)})`:'—'}</dd></dl>
+          <div class="hint">On a loan, send this diet along with the animal. A gecko in a new home can refuse food it doesn't know.</div>`}
       <div class="why"><b>Why the bar is two tests.</b> Parasites shed on and off, so one clean fecal can miss an infection. Two tests a few weeks apart, plus a collection with no new arrivals, is what protects your animal. Some infections, like Cryptosporidium, have no reliable cure in geckos, so screening before contact is the only real protection.</div>
     </div>`;
   }
@@ -157,7 +170,7 @@ function openProfile(kind, id, opts={}){
     const a=get(); if(!a){ m.remove(); return; }
     box.classList.toggle('wide', tab!=='overview');
     box.innerHTML=`<div class="ph"><div><h2>${esc(a.name)}</h2><div class="muted">${a.sex==='M'?'Male':'Female'}${mine?' · your gecko':` · ${esc(a.breeder)}`} · ${healthBadge(a.health)}</div></div>
-      <nav class="ptabs">${[['overview','Profile'],['lineage','Lineage'],['health','Health']].map(([k,t])=>`<button class="${tab===k?'on':''}" data-p="tab" data-t="${k}">${t}</button>`).join('')}</nav>
+      <nav class="ptabs">${[['overview','Profile'],['lineage','Lineage'],['health','Health & diet']].map(([k,t])=>`<button class="${tab===k?'on':''}" data-p="tab" data-t="${k}">${t}</button>`).join('')}</nav>
       <button class="x" data-act="close" aria-label="Close">×</button></div>
       <div class="pb">${tab==='overview'?overview(a):tab==='lineage'?lineageTab(a):healthTab(a)}</div>`;
   }
@@ -187,6 +200,7 @@ function openProfile(kind, id, opts={}){
     if(t.dataset.p==='upload'){ readImages(t.files).then(ph=>{ (a.photos ||= []).push(...ph); after(); }); }
     else if(t.dataset.p==='nupload'){ readImages(t.files).then(ph=>{ const n=nodeAt(sel)||{}; nodeEdit(sel,{photos:[...(n.photos||[]),...ph]}); after(); }); }
     else if(t.dataset.nf){ const v=t.dataset.nf==='year'?(+t.value||''):t.value; nodeEdit(sel,{[t.dataset.nf]:v}); after(); }
+    else if(t.dataset.dk){ a.diet ||= {}; a.diet[t.dataset.dk] = t.dataset.dk==='insects' ? t.value.split(',').map(x=>x.trim()).filter(Boolean) : t.value; after(); }
     else if(t.dataset.hk){ a.health[t.dataset.hk] = t.type==='checkbox'?t.checked:(t.value||null); after(); }
   });
   draw();
