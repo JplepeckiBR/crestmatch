@@ -1,31 +1,75 @@
-# CrestMatch: Tinder for crested gecko breeding pairs
+# CrestMatch
 
-A clickable prototype. You list your gecko, set hard genetic filters (the MorphMarket part), then swipe through
-eligible partners (the Tinder part). A right swipe sends a pairing request. Accepted requests land on a
-shortlist, which you rank, and then you choose one partner.
+**Tinder for crested gecko breeding pairs.** Pick your gecko and set hard genetic filters (the MorphMarket part). Then swipe through eligible partners, each card showing the odds for your babies (the Tinder part). A right swipe sends the owner a pairing request. Accepted requests land on a shortlist, where you rank them and choose one partner.
 
-Open `index.html` in a browser (it loads `photos/` by relative path). Everything else is in `src/`, and `python build.py` inlines it.
+**Live demo:** https://jplepeckibr.github.io/crestmatch/ (works on phones and computers, nothing to install)
 
-## Gates
-1. **Pain:** finding a specific high-end partner (e.g. Lilly White tricolor, not phantom) means buying an adult or weeks of messaging breeders.
-2. **Problem:** no platform matches *existing* animals for pairing. MorphMarket only sells them.
-3. **Approaches:** a MorphMarket clone with a "for breeding" filter / a forum board / swipe-matching with hard genetic filters first and taste second.
-4. **Project:** swipe-matching. Genes are binary hard filters, and taste (polygenic look) is the swipe.
-5. **Steps (5):** data model + seeds → filters → swipe deck + requests → offspring preview → shortlist + choose.
+![Discover](media/discover.png)
 
-## Profiles
-- **Photos:** every profile has a gallery. Tap the card edges or press space to flip through it. You can add real photos to your own geckos and to every ancestor and offspring in their tree. They're resized in the browser and kept in localStorage.
-- **Lineage:** a family tree back to great-grandparents, plus past offspring. Demo pedigrees are generated so that every parent pair can genetically produce its child (`tests/test_lineage.js`), with no Lilly × Lilly pairs and no Super Cappuccino ancestors.
-- **Health:** fecal tests, vet exam, a closed-collection date and weight trend give one of three statuses: *Health cleared*, *Needs check* or *Health risk*. Risks are hidden by default. Owners are more likely to decline when *your* gecko isn't cleared, and choosing a partner requires a pre-contact checklist.
+> Clickable prototype. Listings, breeders, health records and pedigrees are fictional, and owner replies are simulated.
+> The photos are real captive crested geckos, Creative Commons licensed from iNaturalist (see [CREDITS.md](CREDITS.md)).
 
-## What's real vs. fake
-- **Real:** the genetics. The engine comes from `crested_gecko_planner` (Lilly White, Cappuccino/Sable, Axanthic,
-  Phantom, Soft Scale). Odds are per laid egg. Lilly × Lilly pairings are auto-blocked because the super form is lethal.
-- **Real photos:** the 30 listings use 99 Creative Commons photos of real captive crested geckos from iNaturalist, 2–5 per animal, all of the same animal, credited on every photo (see `CREDITS.md`). Each listing's traits were rewritten to match its photos.
-- **Fake:** listing names, genes, breeders, pedigrees and health records. Ancestors and offspring are drawn as illustrations, plus owner responses, which are simulated in a few seconds at about a 70% accept rate.
-  State lives in localStorage.
+## What it does
 
-## Tests
-    node tests/test_match.js
-    node tests/test_lineage.js
-    python build.py && python tests/e2e/flow.py   # screenshots -> /tmp/shots
+| | |
+|---|---|
+| **Genetic hard filters** | Lilly White, Cappuccino/Sable, Axanthic, Phantom and Soft Scale, each as any / visual / het only / not. Traits like Tricolor or Harlequin are chips: tap once to require, twice to exclude. |
+| **Lethal-pair blocking** | Pairing for a Lilly White hides every Lilly White partner, because Lilly × Lilly loses 25% of eggs to the lethal super form. The app says who it hid and why. |
+| **Offspring odds** | Every card shows the babies with *your* gecko, per laid egg. This uses the engine from [crested_gecko_planner](https://github.com/JplepeckiBR/crested_gecko_planner). Set a breeding goal and the deck is ranked by the share of eggs that hit it. |
+| **Requests, not matches** | A right swipe proposes your terms (pick of clutch or a breeding loan). Owners accept or decline, with a reason. |
+| **Health screening** | Every animal is *Health cleared*, *Needs check* or *Health risk*. Risks are hidden by default. Choosing a partner needs a pre-contact checklist. |
+| **Family tree** | Parents, grandparents and great-grandparents, plus past offspring. You can add ancestors and photos for your own geckos. |
+| **Photo galleries** | 2–5 photos per animal, full-body shot first, tap the edges to flip. You can upload photos of your own geckos. |
+
+| Profile | Lineage | Health |
+|---|---|---|
+| ![](media/profile.png) | ![](media/lineage.png) | ![](media/health.png) |
+
+## Health: what "cleared" means
+
+- Two negative fecal tests run by a vet, at least 14 days apart, the latest within 45 days. Parasites shed on and off, so one clean test can miss an infection.
+- A vet exam in the last 12 months.
+- No new animals in the collection for 60 days. A new arrival resets the clock.
+- Weight stable or rising.
+
+A positive fecal in the last 6 months, a positive case elsewhere in the collection, or weight loss marks the animal as a **risk**.
+
+## Genetics rules
+
+- Only five genes are calculated: Lilly White, Cappuccino/Sable (one gene), Axanthic, Phantom and Soft Scale. Everything else is polygenic: it can be filtered on, but it's never predicted.
+- Odds are per laid egg. Super Lilly eggs count as losses.
+- Generated pedigrees always make genetic sense: every parent pair can produce its child, with no Lilly × Lilly pairs and no Super Cappuccino ancestors.
+
+## Run it
+
+Open `index.html` in a browser. It loads `photos/` by relative path. All your state (swipes, requests, your geckos and their photos) is kept in the browser's localStorage.
+
+```
+python build.py               # inline src/* into index.html
+node tests/test_match.js      # filters, lethal blocking, goal odds, health status
+node tests/test_lineage.js    # every generated parent pair can produce its child
+python tests/e2e/flow.py      # click-through at desktop + phone width -> /tmp/shots
+```
+
+## Layout
+
+```
+src/engine.js    genetics engine (from crested_gecko_planner)
+src/data.js      demo listings, your geckos, health records
+src/photos.json  photo sets + credits per listing
+src/match.js     filters, lethal blocking, goal odds, health status
+src/lineage.js   pedigree + offspring generator
+src/gecko.js     illustration fallback (ancestors, offspring)
+src/profile.js   galleries, family tree, health tab
+src/app.js       swipe deck, browse grid, requests, shortlist
+docs/            cycle doc (the five gates)
+```
+
+## Sharing
+
+- **Anyone, any device:** send the GitHub Pages link above.
+- **Inside Claude:** the Claude artifact version can be shared from its page on claude.ai.
+
+## Credits
+
+The photos are from iNaturalist observers, licensed CC BY-NC or CC BY. Every photo shows its credit in the app, and the full list is in [CREDITS.md](CREDITS.md). Because of the NC (no-commercial-use) licenses, a commercial version must use breeders' own photos.
