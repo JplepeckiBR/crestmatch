@@ -25,6 +25,15 @@
 |---|---|---|
 | ![](media/profile.png) | ![](media/lineage.png) | ![](media/health.png) |
 
+## Fits every screen
+
+It's built mobile-first and tested at 320, 375, 390, 430, 768 and 1366 px wide. On every view, `tests/e2e/fit.py` checks three things:
+- the page is never wider than the screen
+- every input uses 16 px or larger text, because iPhone Safari zooms into smaller ones and stays zoomed
+- the swipe buttons stay on screen
+
+On short phones the card drops secondary details instead of pushing the buttons off-screen. Pinch-zoom stays enabled for accessibility.
+
 ## Health: what "cleared" means
 
 - Two negative fecal tests run by a vet, at least 14 days apart, the latest within 45 days. Parasites shed on and off, so one clean test can miss an infection.
@@ -49,6 +58,7 @@ python build.py               # inline src/* into index.html
 node tests/test_match.js      # filters, lethal blocking, goal odds, health status
 node tests/test_lineage.js    # every generated parent pair can produce its child
 python tests/e2e/flow.py      # click-through at desktop + phone width -> /tmp/shots
+python tests/e2e/fit.py       # screen fit at 320px to desktop: no sideways scroll, no iOS input zoom
 ```
 
 ## Layout

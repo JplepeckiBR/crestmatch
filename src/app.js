@@ -111,7 +111,7 @@ function sideHTML(){
 function swipeHTML(){
   const {deck:d, blocked, shown}=deck();
   const reqs=bucket('requests'); const sentN=Object.keys(reqs).length;
-  const block = blocked.length ? `<div class="blockbar"><b>${blocked.length} hidden for safety:</b> ${blocked.map(b=>esc(b.l.name)).join(', ')}. ${esc(me().name)} is Lilly White, and Lilly × Lilly loses ${pct(blocked[0].ev.lethal)} of eggs to the lethal super form.</div>`:'';
+  const block = blocked.length ? `<div class="blockbar"><span class="bt"><b>${blocked.length} hidden for safety:</b> ${blocked.map(b=>esc(b.l.name)).join(', ')}. ${esc(me().name)} is Lilly White, and Lilly × Lilly loses ${pct(blocked[0].ev.lethal)} of eggs to the lethal super form.</span></div>`:'';
   const cards = d.length ? d.slice(0,3).map((x,i)=>cardHTML(x,i)).reverse().join('')
     : `<div class="empty"><div><h4>${shown.length?'You\'ve seen every match':'No animals pass your filters'}</h4><p>${shown.length?'Loosen filters or rewind to swipe again.':'Every hard filter has to pass. Try “Any” on one gene, or widen distance.'}</p>
        ${shown.length?'<button class="btn" data-act="rewind">Rewind deck</button>':'<button class="btn" data-act="resetf">Reset filters</button>'}</div></div>`;

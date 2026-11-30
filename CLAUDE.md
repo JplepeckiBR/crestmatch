@@ -13,8 +13,11 @@
     node tests/test_lineage.js
     python build.py
     python tests/e2e/flow.py      # then look at /tmp/shots at desktop and phone width
+    python tests/e2e/fit.py       # must PASS: fits 320px phones to desktop
 
 ## Rules that must not regress
+
+- **Fits every screen** (JP's standing rule for all his apps). No page wider than the screen. Inputs at 16px+ on phones so iOS never zooms in. Swipe buttons on screen at 375×667. `tests/e2e/fit.py` enforces it.
 
 - Lilly × Lilly is never shown in the deck, and never appears in a generated pedigree.
 - Only the five calculated genes are predicted. Polygenic traits are filters only.
