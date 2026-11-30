@@ -1,0 +1,25 @@
+// Run: node tests/test_match.js
+const M=require('../src/match.js');
+const vm=require('vm'),fs=require('fs');
+const ctx={};vm.createContext(ctx);vm.runInContext(fs.readFileSync(__dirname+'/../src/data.js','utf8')+';this.L=LISTINGS;this.ME=MY_GECKOS;',ctx);
+let fail=0;const check=(n,c)=>{console.log((c?'PASS ':'FAIL ')+n);if(!c)fail++;};
+const f=M.DEFAULT_FILTERS();
+const sable=ctx.ME[0];
+let r=M.candidatesFor(sable,ctx.L,f);
+check('Sable Lilly female sees only males', r.shown.every(x=>x.l.sex==='M'));
+check('Lilly White males are blocked for a Lilly female', r.blocked.length>0 && r.blocked.every(x=>x.l.genes.lw) && !r.shown.some(x=>x.l.genes.lw));
+check('blocked reason says 25%', r.blocked[0].reason.startsWith('25%'));
+check('39 g female (Fennel) below 40 g female default', !M.candidatesFor(ctx.ME[2],ctx.L,f).shown.some(x=>x.l.name==='Fennel'));
+const f2=M.DEFAULT_FILTERS(); f2.genes.ph='no'; f2.traits={Tricolor:1};
+r=M.candidatesFor(ctx.ME[2],ctx.L,f2);
+check('tricolor + not phantom: all tricolor, none visual phantom', r.shown.length>0 && r.shown.every(x=>x.l.traits.includes('Tricolor') && !(x.l.genes.ph&&x.l.genes.ph.pp)));
+const f3=M.DEFAULT_FILTERS(); f3.genes.ax='het';
+r=M.candidatesFor(sable,ctx.L,f3);
+check('het-only axanthic excludes visuals, includes poss hets', r.shown.every(x=>!(x.l.genes.ax&&x.l.genes.ax.aa)) && r.shown.some(x=>x.l.genes.ax['a+']<1));
+const f4=M.DEFAULT_FILTERS(); f4.target={lw:null,cs:'S+',ax:'aa',ph:null,ss:null};
+r=M.candidatesFor(sable,ctx.L,f4);
+check('target Sable Axanthic from a non-carrier female is 0% with every male (needs 2 generations)', r.shown.every(x=>x.ev.odds===0));
+const f5=M.DEFAULT_FILTERS(); f5.target.cs='S+'; r=M.candidatesFor(sable,ctx.L,f5);
+check('target Sable: 50% with a non-Sable male', Math.abs(r.shown.find(x=>x.l.name==='Graphite').ev.odds-.5)<1e-9);
+check('gene label', M.geneLabel({cs:{'S+':1},ax:{'a+':.66,'++':.34}}).join(' | ')==='Sable | 66% poss het Axanthic');
+process.exit(fail?1:0);
