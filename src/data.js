@@ -66,6 +66,7 @@ function healthFrom(h){ const [f1,f2,res,vetMo,ver,closed,trend,colPos]=h; const
 const LISTINGS = RAW.map((r,i)=>{
   const [name,sex,weight,ageMonths,proven,bi,base,traits,genes,terms,lineage]=r;
   const b=BREEDERS[bi];
+  const ph=(typeof PHOTO_SET!=='undefined'&&PHOTO_SET[name])||{};
   return {id:'l'+i, name, sex, weight, ageMonths, proven, breeder:b[0], city:b[1], miles:b[2], ships:b[3],
-    base, traits, genes, terms, lineage, seed:i*7919+13, health:healthFrom(HEALTH[name]), photos:[]};
+    base:ph.base||base, traits:ph.traits||traits, genes, terms, lineage, seed:i*7919+13, health:healthFrom(HEALTH[name]), photos:ph.photos||[]};
 });

@@ -4,12 +4,14 @@ const GI={};                      // gallery position per key (not persisted)
 const LIN={};                     // generated pedigrees per listing
 const linOf = l => (LIN[l.id] ||= buildLineage(l));
 
-function photoList(a){ return a.photos&&a.photos.length ? a.photos.map(p=>({src:p.src,label:p.label||'Photo'})) : VIEWS; }
+function photoList(a){ return a.photos&&a.photos.length ? a.photos.map(p=>({src:p.src,label:p.label||'Photo',credit:p.credit||'',uri:p.uri||''})) : VIEWS; }
+const creditHTML = p => p&&p.credit ? (p.uri?`<a href="${esc(p.uri)}" target="_blank" rel="noopener">${esc(p.credit)} · iNaturalist</a>`:esc(p.credit)) : '';
+const capHTML = (ph,i) => `${i+1} / ${ph.length} · ${esc(ph[i].label)}${ph[i].credit?` · ${creditHTML(ph[i])}`:''}`;
 function slideHTML(a,ph){ return ph.src ? `<img src="${esc(ph.src)}" alt="${esc(a.name||'')}" draggable="false">` : geckoSVG(a,uid(),ph.view); }
 function thumbHTML(a){ return a.photos&&a.photos.length ? `<img src="${esc(a.photos[0].src)}" alt="" draggable="false">` : geckoSVG(a,uid(),1); }
 function galleryHTML(a,key){
   const ph=photoList(a), i=Math.min(GI[key]||0,ph.length-1);
-  return `<div class="gal" data-gal="${esc(key)}" data-n="${ph.length}">${ph.map((p,k)=>`<div class="sl ${k===i?'on':''}" data-label="${esc(p.label)}">${slideHTML(a,p)}</div>`).join('')}
+  return `<div class="gal" data-gal="${esc(key)}" data-n="${ph.length}">${ph.map((p,k)=>`<div class="sl ${k===i?'on':''}">${slideHTML(a,p)}</div>`).join('')}
     ${ph.length>1?`<div class="dots">${ph.map((p,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div>`:''}</div>`;
 }
 function stepGal(el,dir,to){
@@ -18,7 +20,7 @@ function stepGal(el,dir,to){
   el.querySelectorAll('.sl').forEach((s,j)=>s.classList.toggle('on',j===GI[k]));
   el.querySelectorAll('.dots i').forEach((s,j)=>s.classList.toggle('on',j===GI[k]));
   const box=el.parentElement; box.querySelectorAll(':scope > .thumbs button').forEach((b,j)=>b.classList.toggle('on',j===GI[k]));
-  const cap=box.querySelector(':scope > .cap'); if(cap) cap.textContent=`${GI[k]+1} / ${n} · ${el.querySelector('.sl.on').dataset.label}`;
+  const cap=box.querySelector(':scope > .cap'); if(cap && cap.dataset.src){ const a=cap.dataset.src==='mine'?S.mine.find(g=>g.id===cap.dataset.id):L(cap.dataset.id); if(a) cap.innerHTML=capHTML(photoList(a),GI[k]); }
 }
 function healthBadge(h){ const st=healthStatus(h); return `<span class="hb ${st.level}">${st.label}</span>`; }
 const fmtDate = iso => iso ? new Date(iso+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) : '—';
@@ -70,7 +72,7 @@ function openProfile(kind, id, opts={}){
     const sire=lin.nodes.s, dam=lin.nodes.d;
     return `<div class="ov"><div class="gbox">${galleryHTML(a,'p'+id)}
         ${ph.length>1?`<button class="gnav l" data-p="gprev" aria-label="Previous photo">‹</button><button class="gnav r" data-p="gnext" aria-label="Next photo">›</button>`:''}
-        <div class="cap">${(GI['p'+id]||0)+1} / ${ph.length} · ${esc(ph[Math.min(GI['p'+id]||0,ph.length-1)].label)}</div>
+        <div class="cap" data-src="${mine?'mine':'listing'}" data-id="${esc(id)}">${capHTML(ph,Math.min(GI['p'+id]||0,ph.length-1))}</div>
         <div class="thumbs">${ph.map((p,k)=>`<button class="${k===(GI['p'+id]||0)?'on':''}" data-p="gto" data-i="${k}">${p.src?`<img src="${esc(p.src)}" alt="">`:geckoSVG(a,uid(),p.view)}${mine&&p.src?`<span class="rm" data-p="rmphoto" data-i="${k}" title="Remove">×</span>`:''}</button>`).join('')}
           ${mine?`<label class="addph">+ Photos<input type="file" accept="image/*" multiple data-p="upload" hidden></label>`:''}</div>
         ${!a.photos?.length?`<div class="hint">${mine?'Illustration until you add photos of your gecko.':'Illustrated stand-in. Real listings carry the breeder\'s own photos.'}</div>`:''}

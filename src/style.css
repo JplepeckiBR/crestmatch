@@ -285,3 +285,9 @@ button.thumb{padding:0}
   .nf{grid-template-columns:1fr}
   .pb{padding:14px}
 }
+
+.credit{margin-top:8px;font-size:10.5px;opacity:.6}
+.cap a{color:var(--ink2);text-decoration:underline;text-decoration-color:var(--line)}
+.sl img{background:#1c1a16}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.card .sl img{object-position:center 35%}

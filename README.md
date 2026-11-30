@@ -4,7 +4,7 @@ A clickable prototype. You list your gecko, set hard genetic filters (the MorphM
 eligible partners (the Tinder part). A right swipe sends a pairing request. Accepted requests land on a
 shortlist, which you rank, and then you choose one partner.
 
-Open `index.html` in a browser. Everything else is in `src/`, and `python build.py` inlines it.
+Open `index.html` in a browser (it loads `photos/` by relative path). Everything else is in `src/`, and `python build.py` inlines it.
 
 ## Gates
 1. **Pain:** finding a specific high-end partner (e.g. Lilly White tricolor, not phantom) means buying an adult or weeks of messaging breeders.
@@ -21,7 +21,8 @@ Open `index.html` in a browser. Everything else is in `src/`, and `python build.
 ## What's real vs. fake
 - **Real:** the genetics. The engine comes from `crested_gecko_planner` (Lilly White, Cappuccino/Sable, Axanthic,
   Phantom, Soft Scale). Odds are per laid egg. Lilly × Lilly pairings are auto-blocked because the super form is lethal.
-- **Fake:** listings, breeders, pedigrees, health records and listing photos (procedural SVG illustrations, four views per animal), plus owner responses, which are simulated in a few seconds at about a 70% accept rate.
+- **Real photos:** the 30 listings use 99 Creative Commons photos of real captive crested geckos from iNaturalist, 2–5 per animal, all of the same animal, credited on every photo (see `CREDITS.md`). Each listing's traits were rewritten to match its photos.
+- **Fake:** listing names, genes, breeders, pedigrees and health records. Ancestors and offspring are drawn as illustrations, plus owner responses, which are simulated in a few seconds at about a 70% accept rate.
   State lives in localStorage.
 
 ## Tests

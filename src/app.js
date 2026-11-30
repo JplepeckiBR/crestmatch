@@ -74,6 +74,7 @@ function cardHTML(x, depth){
       <div class="odds"><div class="ttl"><span>Babies with ${esc(me().name)}</span>${e.odds!=null?`<span class="tgt">Goal ${pct(e.odds)}</span>`:''}</div>${bars(e)}</div>
       ${e.warns.length?`<div class="hint" style="color:#f3cf86">⚠ ${esc(e.warns[0])}</div>`:''}
       <div class="terms">${terms(l)}</div>
+      ${l.photos[0]?.credit?`<div class="credit">Photos ${esc(l.photos[0].credit.replace(/, some rights reserved.*$/,''))} · ${esc(l.photos[0].license)} · iNaturalist</div>`:''}
     </div></div>`;
 }
 
