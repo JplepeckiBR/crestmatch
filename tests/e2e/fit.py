@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 
 URL = (pathlib.Path(__file__).resolve().parents[2] / "index.html").as_uri()
 SIZES = [(320, 568), (375, 667), (390, 844), (430, 932), (768, 1024), (1366, 860)]
-CHECK = """() => ({ wide: document.documentElement.scrollWidth - innerWidth,
+CHECK = """(W) => ({ wide: Math.max(document.documentElement.scrollWidth, innerWidth) - W,  // phones widen innerWidth itself when content overflows
   small: [...document.querySelectorAll('input,select,textarea')].filter(e => e.offsetParent && parseFloat(getComputedStyle(e).fontSize) < 16).length })"""
 fails = []
 with sync_playwright() as p:
@@ -20,7 +20,7 @@ with sync_playwright() as p:
         ctx = b.new_context(viewport={"width": w, "height": h}, is_mobile=phone, has_touch=phone, device_scale_factor=2)
         pg = ctx.new_page(); pg.goto(URL); pg.evaluate("localStorage.clear()"); pg.reload(); pg.wait_for_timeout(300)
         def check(where):
-            r = pg.evaluate(CHECK)
+            r = pg.evaluate(CHECK, w)
             if r["wide"] > 0: fails.append(f"{w}x{h} {where}: page is {r['wide']}px wider than the screen")
             if phone and r["small"]: fails.append(f"{w}x{h} {where}: {r['small']} inputs under 16px (iOS auto-zoom)")
         check("discover")

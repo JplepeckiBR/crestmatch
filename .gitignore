@@ -1,3 +1,4 @@
 node_modules/
 __pycache__/
 crestmatch_inat_photos.json
+fit-*.png
