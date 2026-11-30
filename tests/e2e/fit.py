@@ -3,7 +3,8 @@
 For every phone/tablet/desktop size and every view, the page must:
   1. never be wider than the screen (no sideways scrolling, no iOS zoom-out),
   2. use 16px+ text in every visible input/select (iOS Safari zooms in on smaller ones and stays zoomed),
-  3. keep the swipe buttons on screen on the Discover tab.
+  3. keep the swipe buttons on screen on the Discover tab,
+  4. stay readable in dark mode: no form control whose text colour equals its background.
 """
 import pathlib, sys
 from playwright.sync_api import sync_playwright
@@ -38,5 +39,14 @@ with sync_playwright() as p:
             pg.click(f".prof [data-p=tab][data-t={t}]"); pg.wait_for_timeout(120); check(f"profile/{t}")
         ctx.close()
     b.close()
-print("\n".join(fails) if fails else f"PASS screen fit at {len(SIZES)} sizes")
+# 4. dark mode (OS / Claude viewer): native controls must not go white-on-white
+with sync_playwright() as p:
+    b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1366, "height": 860}, color_scheme="dark")
+    pg.goto(URL); pg.evaluate("document.documentElement.setAttribute('data-theme','dark'); document.documentElement.style.colorScheme='dark'")  # what the Claude viewer / OS dark mode does
+    same = pg.evaluate("""() => [...document.querySelectorAll('select,input,textarea,option')].filter(e => {
+        const c = getComputedStyle(e), bg = c.backgroundColor;
+        return bg !== 'rgba(0, 0, 0, 0)' && c.color === bg; }).length""")
+    if same: fails.append(f"dark mode: {same} form controls have text the same colour as their background")
+    b.close()
+print("\n".join(fails) if fails else f"PASS screen fit at {len(SIZES)} sizes + dark-mode readability")
 sys.exit(1 if fails else 0)

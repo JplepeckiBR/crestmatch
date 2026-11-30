@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>CrestMatch</title>
 <style>:root{
+  color-scheme:light;
   --paper:#f3efe6; --card:#fffdf8; --ink:#1c1a16; --ink2:#5e584d; --ink3:#9a9283; --line:#e2dccf;
   --rust:#c8542b; --rust-d:#a8431f; --like:#2f8a57; --nope:#c4402f; --gold:#c9962b;
   --r:14px; --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -346,6 +347,15 @@ img,svg{max-width:100%}
 @media (max-width:860px) and (max-height:620px){ .deck{height:max(290px,calc(100dvh - 285px))} .card .genes{display:none} }
 @media (max-width:860px){ body #toast{top:auto;bottom:calc(100px + env(safe-area-inset-bottom));transform:translate(-50%,20px);width:max-content;max-width:calc(100vw - 32px);text-align:center} body #toast.on{transform:translate(-50%,0)} .ptabs button{white-space:nowrap;padding:6px 8px} }
 .tile .tr{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* Form controls keep this app's light look even when the OS / viewer is in dark mode
+   (dark color-scheme made native selects white-on-white) */
+:root,:root[data-theme],:root[data-theme=dark]{color-scheme:light}
+input,select,textarea{color:var(--ink);background-color:#fff}
+option,optgroup{color:var(--ink);background-color:#fff}
+.for select,.for select option{color:#fff;background-color:#3a362f}
+/* segmented filter labels: wrap instead of overlapping */
+.seg button{white-space:normal;line-height:1.15;padding:5px 3px;min-height:30px}
 
 #toast{position:fixed;left:50%;top:64px;transform:translate(-50%,-20px);opacity:0;color:#fff;padding:10px 16px;border-radius:12px;font-weight:650;font-size:13px;transition:.25s;z-index:60;pointer-events:none;max-width:90vw}
 #toast.on{opacity:1;transform:translate(-50%,0)}</style></head>
@@ -1665,8 +1675,8 @@ const _E = (typeof module!=='undefined' && typeof LOCI==='undefined') ? require(
 const GENE_FILTERS = {
   lw:{label:'Lilly White', opts:[['any','Any'],['vis','Lilly White'],['no','No Lilly']]},
   cs:{label:'Cappuccino / Sable', opts:[['any','Any'],['C+','Cappuccino'],['S+','Sable'],['no','Neither']]},
-  ax:{label:'Axanthic', opts:[['any','Any'],['vis','Visual'],['het','Het / Pos Het'],['no','Not visual']]},
-  ph:{label:'Phantom', opts:[['any','Any'],['vis','Visual'],['het','Het / Pos Het'],['no','Not visual']]},
+  ax:{label:'Axanthic', opts:[['any','Any'],['vis','Visual'],['het','Het'],['no','Not visual']]},
+  ph:{label:'Phantom', opts:[['any','Any'],['vis','Visual'],['het','Het'],['no','Not visual']]},
   ss:{label:'Soft Scale', opts:[['any','Any'],['vis','Soft Scale'],['no','No']]},
 };
 const VISUAL = {lw:'L+', ax:'aa', ph:'pp', ss:'s+'};
@@ -2114,7 +2124,7 @@ function bars(e, n=3){
     + (rest>0?`<div class="hint" style="color:rgba(255,255,255,.55);margin-top:4px">+${rest} more outcomes · tap ⓘ</div>`:'');
 }
 const goalSet = ()=>Object.values(S.filters.target).some(v=>v!=null);
-function goalName(){ const t=S.filters.target, parts=[]; for(const loc of LOCI) if(t[loc.id]!=null) parts.push(t[loc.id]==='++'?`no ${loc.name}`:loc.pheno[t[loc.id]]); return parts.join(' ')||'—'; }
+function goalName(){ const t=S.filters.target, parts=[]; for(const loc of LOCI) if(t[loc.id]!=null) parts.push(t[loc.id]==='++'?`no ${loc.name}`:loc.pheno[t[loc.id]]); return mmLabel(parts.join(' '))||'—'; }
 function terms(l){ return Object.keys(l.terms).map(k=>`<span class="term">${TERM_LABEL[k]}</span>`).join(''); }
 const where = l => `${l.city} · ${l.miles} mi${l.miles>S.filters.maxMiles?' · ships':''}`;
 
@@ -2141,10 +2151,19 @@ function cardHTML(x, depth){
 
 const thumbFull = a => a.photos&&a.photos.length?`<img src="${esc(a.photos[0].src)}" alt="">`:geckoSVG(a,uid());
 
+// goal panel: compare what's left in the deck with every partner that passes the filters
+function goalNote(deckLeft, shown){
+  const best = arr => arr.reduce((b,x)=>(x.ev.odds||0)>(b?b.ev.odds||0:-1)?x:b, null);
+  const all=best(shown), left=best(deckLeft);
+  if(!all || !(all.ev.odds>0)) return `None of the ${shown.length} partners that pass your filters can produce this in one generation. You'd need to keep a baby and pair it later (2 generations), or loosen the filters.`;
+  if(!left || (left.ev.odds||0) < all.ev.odds) return `Best left to swipe: ${left?pct(left.ev.odds||0):'none'}. ${esc(all.l.name)} gives ${pct(all.ev.odds)}, but you've already swiped on him${all.l.sex==='F'?'r':''}.`.replace('on him' + 'r','on her');
+  return `Best in deck: ${esc(left.l.name)}, ${pct(left.ev.odds)} of eggs.`;
+}
+
 // one-line reason to swipe right: best outcome, health, proven, distance
 function whyLine(l,e){
   const out=[];
-  if(e.odds!=null) out.push(e.odds>0?`${pct(e.odds)} ${goalName()} babies`:`Goal needs 2 generations`);
+  if(e.odds!=null) out.push(`${pct(e.odds)} ${goalName()} babies`);
   else { const c=e.res.classes.find(c=>!/^Normal/.test(c.label)); if(c) out.push(`${pct(c.p)} ${mmLabel(c.label)}`); }
   const h=healthStatus(l.health); out.push(h.level==='cleared'?'Health cleared':h.level==='risk'?'Health risk':'Health: needs check');
   if(l.proven) out.push('Proven');
@@ -2156,7 +2175,7 @@ function whyLine(l,e){
 function sideHTML(){
   const f=S.filters, sex=me().sex==='F'?'M':'F';
   const seg=(id)=>`<div class="fg"><label>${GENE_FILTERS[id].label}</label><div class="seg">${GENE_FILTERS[id].opts.map(([v,t])=>`<button class="${f.genes[id]===v?'on':''}" data-act="gene" data-k="${id}" data-v="${v}">${t}</button>`).join('')}</div></div>`;
-  const goalSel=(loc)=>{ const opts=[['','Any'],...BUY[loc.id].filter(g=>!(loc.lethal||[]).includes(g)).map(g=>[g, g==='++'?'None':loc.pheno[g]]).filter(([g])=>!(loc.hidden||[]).includes(g))];
+  const goalSel=(loc)=>{ const opts=[['','Any'],...BUY[loc.id].filter(g=>!(loc.lethal||[]).includes(g)).map(g=>[g, g==='++'?'None':mmLabel(loc.pheno[g])]).filter(([g])=>!(loc.hidden||[]).includes(g))];
     return `<label>${loc.name}<select data-act="goal" data-k="${loc.id}">${opts.map(([v,t])=>`<option value="${v}" ${(f.target[loc.id]??'')===v?'selected':''}>${t}</option>`).join('')}</select></label>`; };
   return `
     <h3>Breeding goal</h3>
@@ -2167,6 +2186,7 @@ function sideHTML(){
       <div class="hint">“Cleared” means two negative fecals run by a vet, a current vet exam and a closed collection.</div></div>
     <h3>Genetics (hard filters)</h3>
     ${['lw','cs','ax','ph','ss'].map(seg).join('')}
+    <div class="hint">“Het” includes 50% and 66% Pos Het animals.</div>
     <h3>Traits <span style="text-transform:none;letter-spacing:0;font-weight:600">· tap: must · twice: exclude</span></h3>
     <div class="chips">${TRAITS.map(t=>{const v=f.traits[t]||0;return `<button class="chip ${v===1?'in':v===-1?'out':''}" data-act="trait" data-k="${esc(t)}">${esc(t)}</button>`;}).join('')}</div>
     <div class="hint">Polygenic: shown as listed by the breeder.</div>
@@ -2202,7 +2222,7 @@ function swipeHTML(){
     <aside class="rail">
       <div class="panel"><h4>Pairing for</h4><div class="me"><div class="thumb">${thumbHTML(me())}</div><div><b>${esc(me().name)}</b><small>${me().sex==='F'?'Female':'Male'} · ${me().weight} g · ${esc(geneLabel(me().genes).join(', ')||'No tracked genes')}</small></div></div>
         <button class="lnk mh" data-act="mprof" data-id="${me().id}" data-t="health">${healthBadge(me().health)} <span>${esc((()=>{const h=healthStatus(me().health);return h.risks[0]||h.gaps[0]||'Ready to pair';})())}</span></button></div>
-      ${goalSet()?`<div class="panel"><h4>Goal</h4><b>${esc(goalName())}</b><div class="muted">Best odds in deck: ${d.length?pct(Math.max(...d.map(x=>x.ev.odds||0))):'—'}${d.length&&Math.max(...d.map(x=>x.ev.odds||0))===0?' · this look needs 2 generations from '+esc(me().name):''}</div></div>`:''}
+      ${goalSet()?`<div class="panel"><h4>Goal</h4><b>${esc(goalName())}</b><div class="muted">${goalNote(d,shown)}</div></div>`:''}
       <div class="panel"><h4>Requests (${sentN})</h4>${recent.length?recent.map(([lid,r])=>miniReq(lid,r)).join(''):'<div class="muted">Swipe right to send a pairing request. The owner accepts or declines.</div>'}</div>
     </aside></div>`;
 }

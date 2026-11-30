@@ -5,8 +5,8 @@ const _E = (typeof module!=='undefined' && typeof LOCI==='undefined') ? require(
 const GENE_FILTERS = {
   lw:{label:'Lilly White', opts:[['any','Any'],['vis','Lilly White'],['no','No Lilly']]},
   cs:{label:'Cappuccino / Sable', opts:[['any','Any'],['C+','Cappuccino'],['S+','Sable'],['no','Neither']]},
-  ax:{label:'Axanthic', opts:[['any','Any'],['vis','Visual'],['het','Het / Pos Het'],['no','Not visual']]},
-  ph:{label:'Phantom', opts:[['any','Any'],['vis','Visual'],['het','Het / Pos Het'],['no','Not visual']]},
+  ax:{label:'Axanthic', opts:[['any','Any'],['vis','Visual'],['het','Het'],['no','Not visual']]},
+  ph:{label:'Phantom', opts:[['any','Any'],['vis','Visual'],['het','Het'],['no','Not visual']]},
   ss:{label:'Soft Scale', opts:[['any','Any'],['vis','Soft Scale'],['no','No']]},
 };
 const VISUAL = {lw:'L+', ax:'aa', ph:'pp', ss:'s+'};

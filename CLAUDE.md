@@ -17,7 +17,7 @@
 
 ## Rules that must not regress
 
-- **Fits every screen** (JP's standing rule for all his apps). No page wider than the screen. Inputs at 16px+ on phones so iOS never zooms in. Swipe buttons on screen at 375×667. `tests/e2e/fit.py` enforces it.
+- **Fits every screen** (JP's standing rule for all his apps). No page wider than the screen. Inputs at 16px+ on phones so iOS never zooms in. Swipe buttons on screen at 375×667. Form controls readable in dark mode (explicit colours, `color-scheme:light`). `tests/e2e/fit.py` enforces all of it.
 
 - Lilly × Lilly is never shown in the deck, and never appears in a generated pedigree.
 - Only the five calculated genes are predicted. Polygenic traits are filters only.

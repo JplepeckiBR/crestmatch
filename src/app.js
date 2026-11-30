@@ -54,7 +54,7 @@ function bars(e, n=3){
     + (rest>0?`<div class="hint" style="color:rgba(255,255,255,.55);margin-top:4px">+${rest} more outcomes · tap ⓘ</div>`:'');
 }
 const goalSet = ()=>Object.values(S.filters.target).some(v=>v!=null);
-function goalName(){ const t=S.filters.target, parts=[]; for(const loc of LOCI) if(t[loc.id]!=null) parts.push(t[loc.id]==='++'?`no ${loc.name}`:loc.pheno[t[loc.id]]); return parts.join(' ')||'—'; }
+function goalName(){ const t=S.filters.target, parts=[]; for(const loc of LOCI) if(t[loc.id]!=null) parts.push(t[loc.id]==='++'?`no ${loc.name}`:loc.pheno[t[loc.id]]); return mmLabel(parts.join(' '))||'—'; }
 function terms(l){ return Object.keys(l.terms).map(k=>`<span class="term">${TERM_LABEL[k]}</span>`).join(''); }
 const where = l => `${l.city} · ${l.miles} mi${l.miles>S.filters.maxMiles?' · ships':''}`;
 
@@ -81,10 +81,19 @@ function cardHTML(x, depth){
 
 const thumbFull = a => a.photos&&a.photos.length?`<img src="${esc(a.photos[0].src)}" alt="">`:geckoSVG(a,uid());
 
+// goal panel: compare what's left in the deck with every partner that passes the filters
+function goalNote(deckLeft, shown){
+  const best = arr => arr.reduce((b,x)=>(x.ev.odds||0)>(b?b.ev.odds||0:-1)?x:b, null);
+  const all=best(shown), left=best(deckLeft);
+  if(!all || !(all.ev.odds>0)) return `None of the ${shown.length} partners that pass your filters can produce this in one generation. You'd need to keep a baby and pair it later (2 generations), or loosen the filters.`;
+  if(!left || (left.ev.odds||0) < all.ev.odds) return `Best left to swipe: ${left?pct(left.ev.odds||0):'none'}. ${esc(all.l.name)} gives ${pct(all.ev.odds)}, but you've already swiped on him${all.l.sex==='F'?'r':''}.`.replace('on him' + 'r','on her');
+  return `Best in deck: ${esc(left.l.name)}, ${pct(left.ev.odds)} of eggs.`;
+}
+
 // one-line reason to swipe right: best outcome, health, proven, distance
 function whyLine(l,e){
   const out=[];
-  if(e.odds!=null) out.push(e.odds>0?`${pct(e.odds)} ${goalName()} babies`:`Goal needs 2 generations`);
+  if(e.odds!=null) out.push(`${pct(e.odds)} ${goalName()} babies`);
   else { const c=e.res.classes.find(c=>!/^Normal/.test(c.label)); if(c) out.push(`${pct(c.p)} ${mmLabel(c.label)}`); }
   const h=healthStatus(l.health); out.push(h.level==='cleared'?'Health cleared':h.level==='risk'?'Health risk':'Health: needs check');
   if(l.proven) out.push('Proven');
@@ -96,7 +105,7 @@ function whyLine(l,e){
 function sideHTML(){
   const f=S.filters, sex=me().sex==='F'?'M':'F';
   const seg=(id)=>`<div class="fg"><label>${GENE_FILTERS[id].label}</label><div class="seg">${GENE_FILTERS[id].opts.map(([v,t])=>`<button class="${f.genes[id]===v?'on':''}" data-act="gene" data-k="${id}" data-v="${v}">${t}</button>`).join('')}</div></div>`;
-  const goalSel=(loc)=>{ const opts=[['','Any'],...BUY[loc.id].filter(g=>!(loc.lethal||[]).includes(g)).map(g=>[g, g==='++'?'None':loc.pheno[g]]).filter(([g])=>!(loc.hidden||[]).includes(g))];
+  const goalSel=(loc)=>{ const opts=[['','Any'],...BUY[loc.id].filter(g=>!(loc.lethal||[]).includes(g)).map(g=>[g, g==='++'?'None':mmLabel(loc.pheno[g])]).filter(([g])=>!(loc.hidden||[]).includes(g))];
     return `<label>${loc.name}<select data-act="goal" data-k="${loc.id}">${opts.map(([v,t])=>`<option value="${v}" ${(f.target[loc.id]??'')===v?'selected':''}>${t}</option>`).join('')}</select></label>`; };
   return `
     <h3>Breeding goal</h3>
@@ -107,6 +116,7 @@ function sideHTML(){
       <div class="hint">“Cleared” means two negative fecals run by a vet, a current vet exam and a closed collection.</div></div>
     <h3>Genetics (hard filters)</h3>
     ${['lw','cs','ax','ph','ss'].map(seg).join('')}
+    <div class="hint">“Het” includes 50% and 66% Pos Het animals.</div>
     <h3>Traits <span style="text-transform:none;letter-spacing:0;font-weight:600">· tap: must · twice: exclude</span></h3>
     <div class="chips">${TRAITS.map(t=>{const v=f.traits[t]||0;return `<button class="chip ${v===1?'in':v===-1?'out':''}" data-act="trait" data-k="${esc(t)}">${esc(t)}</button>`;}).join('')}</div>
     <div class="hint">Polygenic: shown as listed by the breeder.</div>
@@ -142,7 +152,7 @@ function swipeHTML(){
     <aside class="rail">
       <div class="panel"><h4>Pairing for</h4><div class="me"><div class="thumb">${thumbHTML(me())}</div><div><b>${esc(me().name)}</b><small>${me().sex==='F'?'Female':'Male'} · ${me().weight} g · ${esc(geneLabel(me().genes).join(', ')||'No tracked genes')}</small></div></div>
         <button class="lnk mh" data-act="mprof" data-id="${me().id}" data-t="health">${healthBadge(me().health)} <span>${esc((()=>{const h=healthStatus(me().health);return h.risks[0]||h.gaps[0]||'Ready to pair';})())}</span></button></div>
-      ${goalSet()?`<div class="panel"><h4>Goal</h4><b>${esc(goalName())}</b><div class="muted">Best odds in deck: ${d.length?pct(Math.max(...d.map(x=>x.ev.odds||0))):'—'}${d.length&&Math.max(...d.map(x=>x.ev.odds||0))===0?' · this look needs 2 generations from '+esc(me().name):''}</div></div>`:''}
+      ${goalSet()?`<div class="panel"><h4>Goal</h4><b>${esc(goalName())}</b><div class="muted">${goalNote(d,shown)}</div></div>`:''}
       <div class="panel"><h4>Requests (${sentN})</h4>${recent.length?recent.map(([lid,r])=>miniReq(lid,r)).join(''):'<div class="muted">Swipe right to send a pairing request. The owner accepts or declines.</div>'}</div>
     </aside></div>`;
 }
