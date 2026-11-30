@@ -7,7 +7,8 @@ const linOf = l => (LIN[l.id] ||= buildLineage(l));
 function photoList(a){ return a.photos&&a.photos.length ? a.photos.map(p=>({src:p.src,label:p.label||'Photo',credit:p.credit||'',uri:p.uri||''})) : VIEWS; }
 const creditHTML = p => p&&p.credit ? (p.uri?`<a href="${esc(p.uri)}" target="_blank" rel="noopener">${esc(p.credit)} · iNaturalist</a>`:esc(p.credit)) : '';
 const capHTML = (ph,i) => `${i+1} / ${ph.length} · ${esc(ph[i].label)}${ph[i].credit?` · ${creditHTML(ph[i])}`:''}`;
-function slideHTML(a,ph){ return ph.src ? `<img src="${esc(ph.src)}" alt="${esc(a.name||'')}" draggable="false">` : geckoSVG(a,uid(),ph.view); }
+// whole photo, never cropped: a blurred copy fills the frame behind it
+function slideHTML(a,ph){ return ph.src ? `<img class="bgf" src="${esc(ph.src)}" alt="" aria-hidden="true" draggable="false"><img class="fit" src="${esc(ph.src)}" alt="${esc(a.name||'')}" draggable="false">` : geckoSVG(a,uid(),ph.view); }
 function thumbHTML(a){ return a.photos&&a.photos.length ? `<img src="${esc(a.photos[0].src)}" alt="" draggable="false">` : geckoSVG(a,uid(),1); }
 function galleryHTML(a,key){
   const ph=photoList(a), i=Math.min(GI[key]||0,ph.length-1);

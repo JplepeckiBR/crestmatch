@@ -8,7 +8,7 @@
   "photos": [
    {
     "src": "photos/194745027_0.jpg",
-    "label": "Photo 1",
+    "label": "Full body",
     "credit": "(c) andebryn12, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/194745027"
@@ -22,7 +22,7 @@
    },
    {
     "src": "photos/194745027_2.jpg",
-    "label": "Photo 3",
+    "label": "Close-up",
     "credit": "(c) andebryn12, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/194745027"
@@ -37,14 +37,14 @@
   ],
   "photos": [
    {
-    "src": "photos/366385351_0.jpg",
-    "label": "Photo 1",
+    "src": "photos/366385351_1.jpg",
+    "label": "Full body",
     "credit": "(c) Urszula Kotala, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/366385351"
    },
    {
-    "src": "photos/366385351_1.jpg",
+    "src": "photos/366385351_0.jpg",
     "label": "Photo 2",
     "credit": "(c) Urszula Kotala, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
@@ -52,7 +52,7 @@
    },
    {
     "src": "photos/366385351_2.jpg",
-    "label": "Photo 3",
+    "label": "Close-up",
     "credit": "(c) Urszula Kotala, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/366385351"
@@ -67,21 +67,21 @@
   ],
   "photos": [
    {
-    "src": "photos/120630394_3.jpg",
-    "label": "Photo 1",
+    "src": "photos/120630394_2.jpg",
+    "label": "Full body",
     "credit": "(c) oliviaclubley, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/120630394"
    },
    {
-    "src": "photos/120630394_0.jpg",
+    "src": "photos/120630394_3.jpg",
     "label": "Photo 2",
     "credit": "(c) oliviaclubley, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/120630394"
    },
    {
-    "src": "photos/120630394_2.jpg",
+    "src": "photos/120630394_0.jpg",
     "label": "Photo 3",
     "credit": "(c) oliviaclubley, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
@@ -89,7 +89,7 @@
    },
    {
     "src": "photos/120630394_1.jpg",
-    "label": "Photo 4",
+    "label": "Close-up",
     "credit": "(c) oliviaclubley, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/120630394"
@@ -103,14 +103,14 @@
   ],
   "photos": [
    {
-    "src": "photos/71178227_0.jpg",
-    "label": "Photo 1",
+    "src": "photos/71178227_1.jpg",
+    "label": "Full body",
     "credit": "(c) Samantha Collins, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/71178227"
    },
    {
-    "src": "photos/71178227_1.jpg",
+    "src": "photos/71178227_0.jpg",
     "label": "Photo 2",
     "credit": "(c) Samantha Collins, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
@@ -126,7 +126,7 @@
   "photos": [
    {
     "src": "photos/350349686_0.jpg",
-    "label": "Photo 1",
+    "label": "Full body",
     "credit": "(c) eugenezakharov, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/350349686"
@@ -140,7 +140,7 @@
    },
    {
     "src": "photos/350349686_2.jpg",
-    "label": "Photo 3",
+    "label": "Close-up",
     "credit": "(c) eugenezakharov, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/350349686"
@@ -155,22 +155,22 @@
   ],
   "photos": [
    {
-    "src": "photos/280361934_2.jpg",
-    "label": "Photo 1",
+    "src": "photos/280361934_4.jpg",
+    "label": "Full body",
     "credit": "(c) comfycademia, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/280361934"
    },
    {
-    "src": "photos/280361934_3.jpg",
+    "src": "photos/280361934_2.jpg",
     "label": "Photo 2",
     "credit": "(c) comfycademia, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/280361934"
    },
    {
-    "src": "photos/280361934_4.jpg",
-    "label": "Photo 3",
+    "src": "photos/280361934_3.jpg",
+    "label": "Close-up",
     "credit": "(c) comfycademia, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/280361934"
@@ -184,14 +184,14 @@
   ],
   "photos": [
    {
-    "src": "photos/109638436_0.jpg",
-    "label": "Photo 1",
+    "src": "photos/109638436_1.jpg",
+    "label": "Full body",
     "credit": "(c) David Barros Cardona, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/109638436"
    },
    {
-    "src": "photos/109638436_1.jpg",
+    "src": "photos/109638436_0.jpg",
     "label": "Photo 2",
     "credit": "(c) David Barros Cardona, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
@@ -206,7 +206,7 @@
    },
    {
     "src": "photos/109638436_3.jpg",
-    "label": "Photo 4",
+    "label": "Close-up",
     "credit": "(c) David Barros Cardona, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/109638436"
@@ -221,21 +221,21 @@
   ],
   "photos": [
    {
-    "src": "photos/129882194_0.jpg",
-    "label": "Photo 1",
+    "src": "photos/129882194_2.jpg",
+    "label": "Full body",
     "credit": "(c) The_cool_moth, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/129882194"
    },
    {
-    "src": "photos/129882194_1.jpg",
+    "src": "photos/129882194_0.jpg",
     "label": "Photo 2",
     "credit": "(c) The_cool_moth, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/129882194"
    },
    {
-    "src": "photos/129882194_2.jpg",
+    "src": "photos/129882194_1.jpg",
     "label": "Photo 3",
     "credit": "(c) The_cool_moth, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
@@ -250,7 +250,7 @@
    },
    {
     "src": "photos/129882194_4.jpg",
-    "label": "Photo 5",
+    "label": "Close-up",
     "credit": "(c) The_cool_moth, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/129882194"
@@ -264,36 +264,36 @@
   ],
   "photos": [
    {
-    "src": "photos/328769816_0.jpg",
-    "label": "Photo 1",
-    "credit": "(c) harvey_he, some rights reserved (CC BY-NC)",
-    "license": "CC BY-NC",
-    "uri": "https://www.inaturalist.org/observations/328769816"
-   },
-   {
-    "src": "photos/328769816_1.jpg",
-    "label": "Photo 2",
+    "src": "photos/328769816_4.jpg",
+    "label": "Full body",
     "credit": "(c) harvey_he, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/328769816"
    },
    {
     "src": "photos/328769816_2.jpg",
-    "label": "Photo 3",
+    "label": "Photo 2",
     "credit": "(c) harvey_he, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/328769816"
    },
    {
     "src": "photos/328769816_3.jpg",
+    "label": "Photo 3",
+    "credit": "(c) harvey_he, some rights reserved (CC BY-NC)",
+    "license": "CC BY-NC",
+    "uri": "https://www.inaturalist.org/observations/328769816"
+   },
+   {
+    "src": "photos/328769816_0.jpg",
     "label": "Photo 4",
     "credit": "(c) harvey_he, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/328769816"
    },
    {
-    "src": "photos/328769816_4.jpg",
-    "label": "Photo 5",
+    "src": "photos/328769816_1.jpg",
+    "label": "Close-up",
     "credit": "(c) harvey_he, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/328769816"
@@ -308,7 +308,7 @@
   "photos": [
    {
     "src": "photos/385603366_0.jpg",
-    "label": "Photo 1",
+    "label": "Full body",
     "credit": "(c) Niran Anurakpongsathorn, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/385603366"
@@ -322,7 +322,7 @@
    },
    {
     "src": "photos/385603366_2.jpg",
-    "label": "Photo 3",
+    "label": "Close-up",
     "credit": "(c) Niran Anurakpongsathorn, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/385603366"
@@ -337,7 +337,7 @@
   "photos": [
    {
     "src": "photos/91592813_0.jpg",
-    "label": "Photo 1",
+    "label": "Full body",
     "credit": "(c) NOT A BIOLOGIST OKAY, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/91592813"
@@ -351,7 +351,7 @@
    },
    {
     "src": "photos/91592813_2.jpg",
-    "label": "Photo 3",
+    "label": "Close-up",
     "credit": "(c) NOT A BIOLOGIST OKAY, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/91592813"
@@ -366,7 +366,7 @@
   "photos": [
    {
     "src": "photos/416283414_0.jpg",
-    "label": "Photo 1",
+    "label": "Full body",
     "credit": "(c) eugenezakharov, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/416283414"
@@ -394,7 +394,7 @@
    },
    {
     "src": "photos/416283414_1.jpg",
-    "label": "Photo 5",
+    "label": "Close-up",
     "credit": "(c) eugenezakharov, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/416283414"
@@ -409,14 +409,14 @@
   ],
   "photos": [
    {
-    "src": "photos/38065449_1.jpg",
-    "label": "Photo 1",
+    "src": "photos/38065449_2.jpg",
+    "label": "Full body",
     "credit": "(c) markellestone, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/38065449"
    },
    {
-    "src": "photos/38065449_2.jpg",
+    "src": "photos/38065449_1.jpg",
     "label": "Photo 2",
     "credit": "(c) markellestone, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
@@ -424,7 +424,7 @@
    },
    {
     "src": "photos/38065449_0.jpg",
-    "label": "Photo 3",
+    "label": "Close-up",
     "credit": "(c) markellestone, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/38065449"
@@ -439,7 +439,7 @@
   "photos": [
    {
     "src": "photos/365090622_0.jpg",
-    "label": "Photo 1",
+    "label": "Full body",
     "credit": "(c) blossrey, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/365090622"
@@ -453,7 +453,7 @@
    },
    {
     "src": "photos/365090622_2.jpg",
-    "label": "Photo 3",
+    "label": "Close-up",
     "credit": "(c) blossrey, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/365090622"
@@ -468,7 +468,7 @@
   "photos": [
    {
     "src": "photos/220623672_0.jpg",
-    "label": "Photo 1",
+    "label": "Full body",
     "credit": "(c) Daniel, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/220623672"
@@ -482,7 +482,7 @@
    },
    {
     "src": "photos/220623672_2.jpg",
-    "label": "Photo 3",
+    "label": "Close-up",
     "credit": "(c) Daniel, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/220623672"
@@ -497,7 +497,7 @@
   "photos": [
    {
     "src": "photos/37500736_0.jpg",
-    "label": "Photo 1",
+    "label": "Full body",
     "credit": "(c) lucadia1, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/37500736"
@@ -511,7 +511,7 @@
    },
    {
     "src": "photos/37500736_2.jpg",
-    "label": "Photo 3",
+    "label": "Close-up",
     "credit": "(c) lucadia1, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/37500736"
@@ -526,7 +526,7 @@
   "photos": [
    {
     "src": "photos/203941624_0.jpg",
-    "label": "Photo 1",
+    "label": "Full body",
     "credit": "(c) Beverly Bica, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/203941624"
@@ -554,7 +554,7 @@
    },
    {
     "src": "photos/203941624_4.jpg",
-    "label": "Photo 5",
+    "label": "Close-up",
     "credit": "(c) Beverly Bica, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/203941624"
@@ -568,8 +568,8 @@
   ],
   "photos": [
    {
-    "src": "photos/320471297_0.jpg",
-    "label": "Photo 1",
+    "src": "photos/320471297_3.jpg",
+    "label": "Full body",
     "credit": "(c) raptor-rex, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/320471297"
@@ -582,8 +582,8 @@
     "uri": "https://www.inaturalist.org/observations/320471297"
    },
    {
-    "src": "photos/320471297_3.jpg",
-    "label": "Photo 3",
+    "src": "photos/320471297_0.jpg",
+    "label": "Close-up",
     "credit": "(c) raptor-rex, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/320471297"
@@ -599,7 +599,7 @@
   "photos": [
    {
     "src": "photos/284318396_0.jpg",
-    "label": "Photo 1",
+    "label": "Full body",
     "credit": "(c) Loirotin, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/284318396"
@@ -613,7 +613,7 @@
    },
    {
     "src": "photos/284318396_2.jpg",
-    "label": "Photo 3",
+    "label": "Close-up",
     "credit": "(c) Loirotin, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/284318396"
@@ -629,7 +629,7 @@
   "photos": [
    {
     "src": "photos/23091222_0.jpg",
-    "label": "Photo 1",
+    "label": "Full body",
     "credit": "(c) cwhayes, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/23091222"
@@ -651,21 +651,21 @@
   ],
   "photos": [
    {
-    "src": "photos/292248938_0.jpg",
-    "label": "Photo 1",
+    "src": "photos/292248938_2.jpg",
+    "label": "Full body",
     "credit": "(c) chen031227, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/292248938"
    },
    {
-    "src": "photos/292248938_1.jpg",
+    "src": "photos/292248938_0.jpg",
     "label": "Photo 2",
     "credit": "(c) chen031227, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/292248938"
    },
    {
-    "src": "photos/292248938_2.jpg",
+    "src": "photos/292248938_1.jpg",
     "label": "Photo 3",
     "credit": "(c) chen031227, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
@@ -673,7 +673,7 @@
    },
    {
     "src": "photos/292248938_3.jpg",
-    "label": "Photo 4",
+    "label": "Close-up",
     "credit": "(c) chen031227, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/292248938"
@@ -687,29 +687,29 @@
   ],
   "photos": [
    {
-    "src": "photos/67452894_0.jpg",
-    "label": "Photo 1",
+    "src": "photos/67452894_1.jpg",
+    "label": "Full body",
     "credit": "(c) ognevit, some rights reserved (CC BY)",
     "license": "CC BY",
     "uri": "https://www.inaturalist.org/observations/67452894"
    },
    {
-    "src": "photos/67452894_3.jpg",
+    "src": "photos/67452894_0.jpg",
     "label": "Photo 2",
     "credit": "(c) ognevit, some rights reserved (CC BY)",
     "license": "CC BY",
     "uri": "https://www.inaturalist.org/observations/67452894"
    },
    {
-    "src": "photos/67452894_4.jpg",
+    "src": "photos/67452894_3.jpg",
     "label": "Photo 3",
     "credit": "(c) ognevit, some rights reserved (CC BY)",
     "license": "CC BY",
     "uri": "https://www.inaturalist.org/observations/67452894"
    },
    {
-    "src": "photos/67452894_1.jpg",
-    "label": "Photo 4",
+    "src": "photos/67452894_4.jpg",
+    "label": "Close-up",
     "credit": "(c) ognevit, some rights reserved (CC BY)",
     "license": "CC BY",
     "uri": "https://www.inaturalist.org/observations/67452894"
@@ -723,21 +723,21 @@
   ],
   "photos": [
    {
-    "src": "photos/161340311_0.jpg",
-    "label": "Photo 1",
+    "src": "photos/161340311_2.jpg",
+    "label": "Full body",
     "credit": "(c) rubenbc, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/161340311"
    },
    {
-    "src": "photos/161340311_1.jpg",
+    "src": "photos/161340311_0.jpg",
     "label": "Photo 2",
     "credit": "(c) rubenbc, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/161340311"
    },
    {
-    "src": "photos/161340311_2.jpg",
+    "src": "photos/161340311_1.jpg",
     "label": "Photo 3",
     "credit": "(c) rubenbc, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
@@ -752,7 +752,7 @@
    },
    {
     "src": "photos/161340311_4.jpg",
-    "label": "Photo 5",
+    "label": "Close-up",
     "credit": "(c) rubenbc, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/161340311"
@@ -767,14 +767,14 @@
   ],
   "photos": [
    {
-    "src": "photos/108829231_0.jpg",
-    "label": "Photo 1",
+    "src": "photos/108829231_1.jpg",
+    "label": "Full body",
     "credit": "(c) Christopher, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/108829231"
    },
    {
-    "src": "photos/108829231_1.jpg",
+    "src": "photos/108829231_0.jpg",
     "label": "Photo 2",
     "credit": "(c) Christopher, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
@@ -782,7 +782,7 @@
    },
    {
     "src": "photos/108829231_2.jpg",
-    "label": "Photo 3",
+    "label": "Close-up",
     "credit": "(c) Christopher, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/108829231"
@@ -797,7 +797,7 @@
   "photos": [
    {
     "src": "photos/218971452_0.jpg",
-    "label": "Photo 1",
+    "label": "Full body",
     "credit": "(c) Steven IGAS Landseadel, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/218971452"
@@ -819,7 +819,7 @@
   "photos": [
    {
     "src": "photos/361641144_0.jpg",
-    "label": "Photo 1",
+    "label": "Full body",
     "credit": "(c) Maddie, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/361641144"
@@ -833,7 +833,7 @@
    },
    {
     "src": "photos/361641144_2.jpg",
-    "label": "Photo 3",
+    "label": "Close-up",
     "credit": "(c) Maddie, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/361641144"
@@ -848,22 +848,22 @@
   ],
   "photos": [
    {
-    "src": "photos/325945328_1.jpg",
-    "label": "Photo 1",
+    "src": "photos/325945328_3.jpg",
+    "label": "Full body",
     "credit": "(c) brynn67, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/325945328"
    },
    {
-    "src": "photos/325945328_2.jpg",
+    "src": "photos/325945328_1.jpg",
     "label": "Photo 2",
     "credit": "(c) brynn67, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/325945328"
    },
    {
-    "src": "photos/325945328_3.jpg",
-    "label": "Photo 3",
+    "src": "photos/325945328_2.jpg",
+    "label": "Close-up",
     "credit": "(c) brynn67, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/325945328"
@@ -878,7 +878,7 @@
   "photos": [
    {
     "src": "photos/417174994_0.jpg",
-    "label": "Photo 1",
+    "label": "Full body",
     "credit": "(c) Hanover_TV, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/417174994"
@@ -900,7 +900,7 @@
   "photos": [
    {
     "src": "photos/77187833_0.jpg",
-    "label": "Photo 1",
+    "label": "Full body",
     "credit": "(c) Mark Southerland, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/77187833"
@@ -923,7 +923,7 @@
   "photos": [
    {
     "src": "photos/377522302_0.jpg",
-    "label": "Photo 1",
+    "label": "Full body",
     "credit": "(c) Alex Shen, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/377522302"
@@ -937,7 +937,7 @@
    },
    {
     "src": "photos/377522302_2.jpg",
-    "label": "Photo 3",
+    "label": "Close-up",
     "credit": "(c) Alex Shen, some rights reserved (CC BY-NC)",
     "license": "CC BY-NC",
     "uri": "https://www.inaturalist.org/observations/377522302"
