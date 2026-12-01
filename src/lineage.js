@@ -33,6 +33,18 @@ function parentsFor(childGenes, R){
 }
 function _pickTraits(R, from){ const t=new Set(); if(from&&from.length&&R()<.6) t.add(from[Math.floor(R()*from.length)]); while(t.size<1+(R()<.5?1:0)) t.add(TRAITS[Math.floor(R()*TRAITS.length)]); return [...t]; }
 
+// Real photos for ancestors and offspring (CC-licensed, iNaturalist), matched to the look the genes give:
+// visual Axanthic -> grey animals, Lilly White -> light/patterned, Cappuccino/Sable -> dark, everything else -> any.
+function _linPhoto(genes, PR, used){
+  const P = typeof LIN_PHOTOS!=='undefined' ? LIN_PHOTOS : null; if(!P) return [];
+  const v = id => visualOf(genes||{}, id);
+  const bucket = v('ax')==='aa' ? 'grey' : v('lw')==='L+' ? 'light' : v('cs')!=='++' ? 'dark' : 'any';
+  let pool = P[bucket].filter(p=>!used.has(p.src));
+  if(!pool.length && bucket==='any') pool = [...P.light,...P.dark].filter(p=>!used.has(p.src));
+  if(!pool.length) return [];   // no real photo with the right look left: keep the illustration rather than show a wrong morph
+  const pick = pool[Math.floor(PR()*pool.length)]; used.add(pick.src); return [{...pick}];
+}
+
 function buildLineage(l){
   const R=rng(l.seed*31+5);
   const nodes={'':{...l, year:2026-Math.floor(l.ageMonths/12), root:true}};
@@ -49,6 +61,8 @@ function buildLineage(l){
     });
   };
   grow('',0);
+  const PR=rng(l.seed*13+7), usedPh=new Set((l.photos||[]).map(p=>p.src));
+  for(const [p,n] of Object.entries(nodes)) if(p) n.photos=_linPhoto(n.genes,PR,usedPh);
   // past offspring (proven animals only)
   const offspring=[];
   if(l.proven){
@@ -62,6 +76,7 @@ function buildLineage(l){
         const g=Object.fromEntries(Object.entries(c.geno).filter(([,d])=>!d['++']||d['++']<1));
         offspring.push({ name:`${l.name.slice(0,3).toUpperCase()}-${String(yr).slice(2)}${String.fromCharCode(65+i)}`, sex:R()<.5?'M':'F', genes:g, label:c.label,
           base:R()<.5?l.base:mate.base, traits:_pickTraits(R,[...l.traits,...mate.traits]), year:yr, seed:Math.floor(R()*1e6), photos:[] }); } }
+    for(const o of offspring) o.photos=_linPhoto(o.genes,PR,usedPh);
     return {nodes, offspring, mate};
   }
   return {nodes, offspring, mate:null};

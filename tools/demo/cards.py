@@ -18,7 +18,7 @@ OUTRO = f"""<style>{CSS}</style><div class="logo">🦎</div><h1>Try it</h1>
 <div class="url">jplepeckibr.github.io/crestmatch</div>
 <div class="sub" style="font-size:18px;margin-top:20px">Works on any phone or laptop. Nothing to install.</div>
 <div class="fine">Demo: listings, breeders and health records are fictional. The genetics are real.<br>
-Listing photos: real captive crested geckos, CC BY-NC via iNaturalist (credits in the app). Demo gecko photos: emilyhul, CC BY-NC.</div>
+Listing and family-tree photos: real captive crested geckos, CC-licensed via iNaturalist (credits in the app). Demo gecko photos: emilyhul, CC BY-NC.</div>
 <div class="by">@PekiMakes</div>"""
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={"width":432,"height":768}, device_scale_factor=2.5)

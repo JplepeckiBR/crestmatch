@@ -1,6 +1,6 @@
 # Demo video
 
-`media/demo.mp4` is a 59 s, 1080×1920 (9:16) phone-sized recording of a real run:
+`media/demo.mp4` is a 69 s, 1080×1920 (9:16) phone-sized recording of a real run:
 1. onboarding, with photos
 2. the Lilly × Lilly block
 3. swiping, with the swipe section sped up 1.8×

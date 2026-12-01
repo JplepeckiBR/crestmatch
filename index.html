@@ -362,6 +362,13 @@ option,optgroup{color:var(--ink);background-color:#fff}
 .obth button{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:14px;line-height:22px}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
 
+/* stacked family tree on phones */
+.gengrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gens .tn{position:relative;height:auto;min-height:56px;padding:6px 8px 6px 5px}
+.gens .tt{width:44px;height:44px}
+.gens .tx small.rel{color:var(--ink3);font-size:10.5px}
+.gens .tn.unk{min-height:56px}
+
 #toast{position:fixed;left:50%;top:64px;transform:translate(-50%,-20px);opacity:0;color:#fff;padding:10px 16px;border-radius:12px;font-weight:650;font-size:13px;transition:.25s;z-index:60;pointer-events:none;max-width:90vw}
 #toast.on{opacity:1;transform:translate(-50%,0)}</style></head>
 <body><div class="app"><header class="top" id="top"></header>
@@ -1314,6 +1321,338 @@ option,optgroup{color:var(--ink);background-color:#fff}
   ]
  }
 };
+const LIN_PHOTOS = {
+"grey": [
+{
+"src": "photos/lin/317800298.jpg",
+"label": "Photo",
+"credit": "(c) Andrew, some rights reserved (CC BY-NC)",
+"license": "CC BY-NC",
+"uri": "https://www.inaturalist.org/observations/317800298"
+},
+{
+"src": "photos/lin/144393226.jpg",
+"label": "Photo",
+"credit": "(c) ashleyrocky, some rights reserved (CC BY-NC)",
+"license": "CC BY-NC",
+"uri": "https://www.inaturalist.org/observations/144393226"
+},
+{
+"src": "photos/lin/161340313.jpg",
+"label": "Photo",
+"credit": "(c) rubenbc, some rights reserved (CC BY-NC)",
+"license": "CC BY-NC",
+"uri": "https://www.inaturalist.org/observations/161340313"
+},
+{
+"src": "photos/lin/304067387.jpg",
+"label": "Photo",
+"credit": "(c) Angela, some rights reserved (CC BY-NC)",
+"license": "CC BY-NC",
+"uri": "https://www.inaturalist.org/observations/304067387"
+}
+],
+"light": [
+{
+"src": "photos/lin/244752306.jpg",
+"label": "Photo",
+"credit": "(c) rubyoliva04, some rights reserved (CC BY-NC)",
+"license": "CC BY-NC",
+"uri": "https://www.inaturalist.org/observations/244752306"
+},
+{
+"src": "photos/lin/328077930.jpg",
+"label": "Photo",
+"credit": "(c) Tee Atwater, some rights reserved (CC BY)",
+"license": "CC BY",
+"uri": "https://www.inaturalist.org/observations/328077930"
+},
+{
+"src": "photos/lin/297979386.jpg",
+"label": "Photo",
+"credit": "(c) \u0422\u0430\u0442\u044c\u044f\u043d\u0430 \u0410\u0431\u0430\u0437\u043e\u0432\u0430, some rights reserved (CC BY-NC)",
+"license": "CC BY-NC",
+"uri": "https://www.inaturalist.org/observations/297979386"
+},
+{
+"src": "photos/lin/411891913.jpg",
+"label": "Photo",
+"credit": "(c) \u5218\u79b9\u6657, some rights reserved (CC BY-NC)",
+"license": "CC BY-NC",
+"uri": "https://www.inaturalist.org/observations/411891913"
+},
+{
+"src": "photos/lin/411890913.jpg",
+"label": "Photo",
+"credit": "(c) \u5218\u79b9\u6657, some rights reserved (CC BY-NC)",
+"license": "CC BY-NC",
+"uri": "https://www.inaturalist.org/observations/411890913"
+},
+{
+"src": "photos/lin/407197485.jpg",
+"label": "Photo",
+"credit": "(c) monody569, some rights reserved (CC BY-NC)",
+"license": "CC BY-NC",
+"uri": "https://www.inaturalist.org/observations/407197485"
+}
+],
+"dark": [
+{
+"src": "photos/lin/369799740.jpg",
+"label": "Photo",
+"credit": "(c) Daniel Martinez Segovia, some rights reserved (CC BY-NC)",
+"license": "CC BY-NC",
+"uri": "https://www.inaturalist.org/observations/369799740"
+},
+{
+"src": "photos/lin/400108264.jpg",
+"label": "Photo",
+"credit": "(c) monody569, some rights reserved (CC BY-NC)",
+"license": "CC BY-NC",
+"uri": "https://www.inaturalist.org/observations/400108264"
+},
+{
+"src": "photos/lin/341226400.jpg",
+"label": "Photo",
+"credit": "(c) comfycademia, some rights reserved (CC BY-NC)",
+"license": "CC BY-NC",
+"uri": "https://www.inaturalist.org/observations/341226400"
+},
+{
+"src": "photos/lin/341225362.jpg",
+"label": "Photo",
+"credit": "(c) comfycademia, some rights reserved (CC BY-NC)",
+"license": "CC BY-NC",
+"uri": "https://www.inaturalist.org/observations/341225362"
+},
+{
+"src": "photos/lin/341226114.jpg",
+"label": "Photo",
+"credit": "(c) comfycademia, some rights reserved (CC BY-NC)",
+"license": "CC BY-NC",
+"uri": "https://www.inaturalist.org/observations/341226114"
+},
+{
+"src": "photos/lin/12089736.jpg",
+"label": "Photo",
+"credit": "(c) heatherzim, some rights reserved (CC BY-NC)",
+"license": "CC BY-NC",
+"uri": "https://www.inaturalist.org/observations/12089736"
+},
+{
+"src": "photos/lin/86591537.jpg",
+"label": "Photo",
+"credit": "(c) gemmalovesanimals, some rights reserved (CC BY-NC)",
+"license": "CC BY-NC",
+"uri": "https://www.inaturalist.org/observations/86591537"
+},
+{
+"src": "photos/lin/201138687.jpg",
+"label": "Photo",
+"credit": "(c) andebryn12, some rights reserved (CC BY-NC)",
+"license": "CC BY-NC",
+"uri": "https://www.inaturalist.org/observations/201138687"
+}
+],
+"any": [
+{
+"src": "photos/lin/171659765.jpg",
+"label": "Photo",
+"credit": "(c) Jonathan, some rights reserved (CC BY-NC)",
+"license": "CC BY-NC",
+"uri": "https://www.inaturalist.org/observations/171659765"
+},
+{
+"src": "photos/lin/376215737.jpg",
+"label": "Photo",
+"credit": "(c) falco32, some rights reserved (CC BY-NC)",
+"license": "CC BY-NC",
+"uri": "https://www.inaturalist.org/observations/376215737"
+},
+{
+"src": "photos/lin/110631852.jpg",
+"label": "Photo",
+"credit": "(c) konstantina_akritidou, some rights reserved (CC BY-NC)",
+"license": "CC BY-NC",
+"uri": "https://www.inaturalist.org/observations/110631852"
+},
+{
+"src": "photos/lin/135049644.jpg",
+"label": "Photo",
+"credit": "(c) emilyhul, some rights reserved (CC BY-NC)",
+"license": "CC BY-NC",
+"uri": "https://www.inaturalist.org/observations/135049644"
+},
+{
+"src": "photos/lin/413113569.jpg",
+"label": "Photo",
+"credit": "(c) clairepeters, some rights reserved (CC BY-NC)",
+"license": "CC BY-NC",
+"uri": "https://www.inaturalist.org/observations/413113569"
+},
+{
+"src": "photos/lin/64125512.jpg",
+"label": "Photo",
+"credit": "(c) ayan_airasia_bali_denpasar, some rights reserved (CC BY-NC)",
+"license": "CC BY-NC",
+"uri": "https://www.inaturalist.org/observations/64125512"
+},
+{
+"src": "photos/lin/416264933.jpg",
+"label": "Photo",
+"credit": "(c) Giovanni Fiorisi, some rights reserved (CC BY-NC)",
+"license": "CC BY-NC",
+"uri": "https://www.inaturalist.org/observations/416264933"
+},
+{
+"src": "photos/lin/417638340.jpg",
+"label": "Photo",
+"credit": "(c) liuhaosong, some rights reserved (CC BY-NC)",
+"license": "CC BY-NC",
+"uri": "https://www.inaturalist.org/observations/417638340"
+},
+{
+"src": "photos/lin/211345699.jpg",
+"label": "Photo",
+"credit": "(c) lolopino, some rights reserved (CC BY-NC)",
+"license": "CC BY-NC",
+"uri": "https://www.inaturalist.org/observations/211345699"
+},
+{
+"src": "photos/lin/157550500.jpg",
+"label": "Photo",
+"credit": "(c) bustermom, some rights reserved (CC BY-NC)",
+"license": "CC BY-NC",
+"uri": "https://www.inaturalist.org/observations/157550500"
+},
+{
+"src": "photos/lin/365795131.jpg",
+"label": "Photo",
+"credit": "(c) paddigus, some rights reserved (CC BY-NC)",
+"license": "CC BY-NC",
+"uri": "https://www.inaturalist.org/observations/365795131"
+},
+{
+"src": "photos/lin/410762713.jpg",
+"label": "Photo",
+"credit": "(c) Erlin Mansfield, some rights reserved (CC BY-NC)",
+"license": "CC BY-NC",
+"uri": "https://www.inaturalist.org/observations/410762713"
+},
+{
+"src": "photos/lin/323551478.jpg",
+"label": "Photo",
+"credit": "(c) Jessica Utrup, some rights reserved (CC BY)",
+"license": "CC BY",
+"uri": "https://www.inaturalist.org/observations/323551478"
+},
+{
+"src": "photos/lin/189817712.jpg",
+"label": "Photo",
+"credit": "(c) llamacatatta, some rights reserved (CC BY-NC)",
+"license": "CC BY-NC",
+"uri": "https://www.inaturalist.org/observations/189817712"
+},
+{
+"src": "photos/lin/66655532.jpg",
+"label": "Photo",
+"credit": "(c) karsync, some rights reserved (CC BY-NC)",
+"license": "CC BY-NC",
+"uri": "https://www.inaturalist.org/observations/66655532"
+},
+{
+"src": "photos/lin/285484449.jpg",
+"label": "Photo",
+"credit": "(c) Lia (Lee) Kirwan, some rights reserved (CC BY-NC)",
+"license": "CC BY-NC",
+"uri": "https://www.inaturalist.org/observations/285484449"
+},
+{
+"src": "photos/lin/351376518.jpg",
+"label": "Photo",
+"credit": "(c) \u83c1\u6797, some rights reserved (CC BY-NC)",
+"license": "CC BY-NC",
+"uri": "https://www.inaturalist.org/observations/351376518"
+},
+{
+"src": "photos/lin/398382312.jpg",
+"label": "Photo",
+"credit": "(c) Natalie Jagoda, some rights reserved (CC BY-NC)",
+"license": "CC BY-NC",
+"uri": "https://www.inaturalist.org/observations/398382312"
+},
+{
+"src": "photos/lin/256827952.jpg",
+"label": "Photo",
+"credit": "(c) Carson Massey, some rights reserved (CC BY-NC)",
+"license": "CC BY-NC",
+"uri": "https://www.inaturalist.org/observations/256827952"
+},
+{
+"src": "photos/lin/140850615.jpg",
+"label": "Photo",
+"credit": "(c) tonyx, some rights reserved (CC BY-NC)",
+"license": "CC BY-NC",
+"uri": "https://www.inaturalist.org/observations/140850615"
+},
+{
+"src": "photos/lin/240630524.jpg",
+"label": "Photo",
+"credit": "(c) Brynn Anderson, some rights reserved (CC BY-NC)",
+"license": "CC BY-NC",
+"uri": "https://www.inaturalist.org/observations/240630524"
+},
+{
+"src": "photos/lin/207507269.jpg",
+"label": "Photo",
+"credit": "(c) hoshi444, some rights reserved (CC BY-NC)",
+"license": "CC BY-NC",
+"uri": "https://www.inaturalist.org/observations/207507269"
+},
+{
+"src": "photos/lin/167005066.jpg",
+"label": "Photo",
+"credit": "(c) Rika, some rights reserved (CC BY-NC)",
+"license": "CC BY-NC",
+"uri": "https://www.inaturalist.org/observations/167005066"
+},
+{
+"src": "photos/lin/87919156.jpg",
+"label": "Photo",
+"credit": "(c) Steven IGAS Landseadel, some rights reserved (CC BY-NC)",
+"license": "CC BY-NC",
+"uri": "https://www.inaturalist.org/observations/87919156"
+},
+{
+"src": "photos/lin/412631547.jpg",
+"label": "Photo",
+"credit": "(c) coreyvasko, some rights reserved (CC BY-NC)",
+"license": "CC BY-NC",
+"uri": "https://www.inaturalist.org/observations/412631547"
+},
+{
+"src": "photos/lin/183269874.jpg",
+"label": "Photo",
+"credit": "(c) Moss, some rights reserved (CC BY-NC)",
+"license": "CC BY-NC",
+"uri": "https://www.inaturalist.org/observations/183269874"
+},
+{
+"src": "photos/lin/416264194.jpg",
+"label": "Photo",
+"credit": "(c) Giovanni Fiorisi, some rights reserved (CC BY-NC)",
+"license": "CC BY-NC",
+"uri": "https://www.inaturalist.org/observations/416264194"
+},
+{
+"src": "photos/lin/89801059.jpg",
+"label": "Photo",
+"credit": "(c) smokey_the_gecko, some rights reserved (CC BY-NC)",
+"license": "CC BY-NC",
+"uri": "https://www.inaturalist.org/observations/89801059"
+}
+]
+};
 // Crested gecko genetics engine. Each locus is independent (linkage unknown).
 // A gecko = { locusId: {genotype: prob} }  (supports "possible het" mixtures)
 const LOCI = [
@@ -1831,6 +2170,18 @@ function parentsFor(childGenes, R){
 }
 function _pickTraits(R, from){ const t=new Set(); if(from&&from.length&&R()<.6) t.add(from[Math.floor(R()*from.length)]); while(t.size<1+(R()<.5?1:0)) t.add(TRAITS[Math.floor(R()*TRAITS.length)]); return [...t]; }
 
+// Real photos for ancestors and offspring (CC-licensed, iNaturalist), matched to the look the genes give:
+// visual Axanthic -> grey animals, Lilly White -> light/patterned, Cappuccino/Sable -> dark, everything else -> any.
+function _linPhoto(genes, PR, used){
+  const P = typeof LIN_PHOTOS!=='undefined' ? LIN_PHOTOS : null; if(!P) return [];
+  const v = id => visualOf(genes||{}, id);
+  const bucket = v('ax')==='aa' ? 'grey' : v('lw')==='L+' ? 'light' : v('cs')!=='++' ? 'dark' : 'any';
+  let pool = P[bucket].filter(p=>!used.has(p.src));
+  if(!pool.length && bucket==='any') pool = [...P.light,...P.dark].filter(p=>!used.has(p.src));
+  if(!pool.length) return [];   // no real photo with the right look left: keep the illustration rather than show a wrong morph
+  const pick = pool[Math.floor(PR()*pool.length)]; used.add(pick.src); return [{...pick}];
+}
+
 function buildLineage(l){
   const R=rng(l.seed*31+5);
   const nodes={'':{...l, year:2026-Math.floor(l.ageMonths/12), root:true}};
@@ -1847,6 +2198,8 @@ function buildLineage(l){
     });
   };
   grow('',0);
+  const PR=rng(l.seed*13+7), usedPh=new Set((l.photos||[]).map(p=>p.src));
+  for(const [p,n] of Object.entries(nodes)) if(p) n.photos=_linPhoto(n.genes,PR,usedPh);
   // past offspring (proven animals only)
   const offspring=[];
   if(l.proven){
@@ -1860,6 +2213,7 @@ function buildLineage(l){
         const g=Object.fromEntries(Object.entries(c.geno).filter(([,d])=>!d['++']||d['++']<1));
         offspring.push({ name:`${l.name.slice(0,3).toUpperCase()}-${String(yr).slice(2)}${String.fromCharCode(65+i)}`, sex:R()<.5?'M':'F', genes:g, label:c.label,
           base:R()<.5?l.base:mate.base, traits:_pickTraits(R,[...l.traits,...mate.traits]), year:yr, seed:Math.floor(R()*1e6), photos:[] }); } }
+    for(const o of offspring) o.photos=_linPhoto(o.genes,PR,usedPh);
     return {nodes, offspring, mate};
   }
   return {nodes, offspring, mate:null};
@@ -1913,7 +2267,16 @@ function relName(p){ if(!p) return 'This gecko'; const last=p.slice(-1)==='s'?'s
   if(p.length===1) return last==='sire'?'Sire':'Dam';
   return `${p[0]==='s'?'Paternal':'Maternal'} ${p.length===2?'grand':'great-grand'}${last}`; }
 const morphOf = n => n.morph || (n.manual ? 'Morph not set' : '') || (n.label && mmLabel(n.label)) || geneLabel(n.genes||{}).join(' ') || 'Normal (no tracked genes)';
+// phones: stacked generations instead of a wide branching tree (no sideways scrolling)
+function treeListHTML(nodes, sel, editable){
+  const names=['Parents','Grandparents','Great-grandparents'];
+  const card=(p)=>{ const n=nodes[p];
+    if(!n) return `<button class="tn unk" data-node="${p}" ${editable?'':'disabled'}><span>${editable?'+ Add ':''}${relName(p)}</span></button>`;
+    return `<button class="tn ${p===sel?'on':''} ${n.sex==='M'?'m':n.sex==='F'?'f':''}" data-node="${p}"><span class="tt">${thumbHTML(n)}</span><span class="tx"><b>${esc(n.name)}</b><small>${esc(morphOf(n))}</small><small class="rel">${relName(p)}</small></span></button>`; };
+  return `<div class="gens">${GENS.slice(1).map((paths,g)=>`<div class="gen"><div class="sect" style="margin:10px 0 6px">${names[g]}</div><div class="gengrid">${paths.map(card).join('')}</div></div>`).join('')}</div>`;
+}
 function treeHTML(nodes, sel, editable){
+  if(window.matchMedia && matchMedia('(max-width:600px)').matches) return treeListHTML(nodes, sel, editable);
   const COLW=172, GAP=30, ROWH=52, H=8*ROWH, NH=42, W=4*COLW+3*GAP;
   const pos=(g,i)=>({x:g*(COLW+GAP), y:(i+.5)*(H/2**g)-NH/2});
   let lines='', boxes='';
@@ -1974,7 +2337,7 @@ function openProfile(kind, id, opts={}){
       if(sel==='' ) return `<div class="np"><div class="muted">Tap any ancestor or offspring to see their photos and details.${mine?' Tap an empty slot to add one.':''}</div></div>`;
       if(!n && mine) return nodeForm(sel,{});
       if(!n) return '';
-      return `<div class="np"><div class="npg">${galleryHTML(n,'n'+id+sel)}</div><div class="npb">
+      return `<div class="np"><div class="npg">${galleryHTML(n,'n'+id+sel)}${n.photos?.[0]?.credit?`<div class="cap">${creditHTML(n.photos[0])}</div>`:''}</div><div class="npb">
           <div class="muted">${isOff?`Offspring · ${n.year} season`:relName(sel)}</div><h3>${esc(n.name)} <small>${n.sex==='M'?'♂':n.sex==='F'?'♀':''}</small></h3>
           <div><b>${esc(morphOf(n))}</b></div>${n.traits?.length?`<div class="muted">${esc(n.traits.join(', '))}</div>`:''}
           <div class="muted">${esc(n.breeder||'')}${n.year&&!isOff?` · hatched ${n.year}`:''}</div>
@@ -2045,7 +2408,9 @@ function openProfile(kind, id, opts={}){
 
   box.addEventListener('click', e=>{
     const t=e.target.closest('[data-p],[data-node]'); if(!t) return;
-    if(t.dataset.node!=null){ sel = sel===t.dataset.node && t.dataset.node!=='' ? '' : t.dataset.node; draw(); return; }
+    if(t.dataset.node!=null){ sel = sel===t.dataset.node && t.dataset.node!=='' ? '' : t.dataset.node; draw();
+      if(sel && window.matchMedia && matchMedia('(max-width:600px)').matches) box.querySelector('.np')?.scrollIntoView({behavior:'smooth', block:'center'});
+      return; }
     const a=get(), p=t.dataset.p, gal=box.querySelector('.gbox .gal');
     if(p==='tab'){ tab=t.dataset.t; draw(); }
     else if(p==='gprev') stepGal(gal,-1); else if(p==='gnext') stepGal(gal,1);

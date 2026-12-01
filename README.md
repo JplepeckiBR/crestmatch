@@ -6,7 +6,7 @@
 
 ![Discover](media/discover.png)
 
-**Demo video (59 s, phone format):** [media/demo.mp4](media/demo.mp4)
+**Demo video (69 s, phone format):** [media/demo.mp4](media/demo.mp4)
 
 > Clickable prototype, labelled **Demo** in the app. Listings, breeders, health records and pedigrees are fictional, and owner replies are simulated.
 > The photos are real captive crested geckos, Creative Commons licensed from iNaturalist (see [CREDITS.md](CREDITS.md)).
@@ -24,7 +24,7 @@
 | **Offspring odds** | Every card shows the babies with *your* gecko, per laid egg. This uses the engine from [crested_gecko_planner](https://github.com/JplepeckiBR/crested_gecko_planner). Set a breeding goal and the deck is ranked by the share of eggs that hit it. |
 | **Requests, not matches** | A right swipe proposes your terms (pick of clutch or a breeding loan). Owners accept or decline, with a reason. |
 | **Health screening** | Every animal is *Health cleared*, *Needs check* or *Health risk*. Risks are hidden by default. Choosing a partner needs a pre-contact checklist. |
-| **Family tree** | Parents, grandparents and great-grandparents, plus past offspring. You can add ancestors and photos for your own geckos. |
+| **Family tree** | Parents, grandparents and great-grandparents, plus past offspring, with real CC-licensed photos matched to each ancestor's look. Branching tree on desktop, stacked generations on phones. You can add ancestors and photos for your own geckos. |
 | **Photo galleries** | 2–5 photos per animal, full-body shot first, tap the edges to flip. You can upload photos of your own geckos. |
 
 | Profile | Lineage | Health |

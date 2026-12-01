@@ -46,7 +46,16 @@ function relName(p){ if(!p) return 'This gecko'; const last=p.slice(-1)==='s'?'s
   if(p.length===1) return last==='sire'?'Sire':'Dam';
   return `${p[0]==='s'?'Paternal':'Maternal'} ${p.length===2?'grand':'great-grand'}${last}`; }
 const morphOf = n => n.morph || (n.manual ? 'Morph not set' : '') || (n.label && mmLabel(n.label)) || geneLabel(n.genes||{}).join(' ') || 'Normal (no tracked genes)';
+// phones: stacked generations instead of a wide branching tree (no sideways scrolling)
+function treeListHTML(nodes, sel, editable){
+  const names=['Parents','Grandparents','Great-grandparents'];
+  const card=(p)=>{ const n=nodes[p];
+    if(!n) return `<button class="tn unk" data-node="${p}" ${editable?'':'disabled'}><span>${editable?'+ Add ':''}${relName(p)}</span></button>`;
+    return `<button class="tn ${p===sel?'on':''} ${n.sex==='M'?'m':n.sex==='F'?'f':''}" data-node="${p}"><span class="tt">${thumbHTML(n)}</span><span class="tx"><b>${esc(n.name)}</b><small>${esc(morphOf(n))}</small><small class="rel">${relName(p)}</small></span></button>`; };
+  return `<div class="gens">${GENS.slice(1).map((paths,g)=>`<div class="gen"><div class="sect" style="margin:10px 0 6px">${names[g]}</div><div class="gengrid">${paths.map(card).join('')}</div></div>`).join('')}</div>`;
+}
 function treeHTML(nodes, sel, editable){
+  if(window.matchMedia && matchMedia('(max-width:600px)').matches) return treeListHTML(nodes, sel, editable);
   const COLW=172, GAP=30, ROWH=52, H=8*ROWH, NH=42, W=4*COLW+3*GAP;
   const pos=(g,i)=>({x:g*(COLW+GAP), y:(i+.5)*(H/2**g)-NH/2});
   let lines='', boxes='';
@@ -107,7 +116,7 @@ function openProfile(kind, id, opts={}){
       if(sel==='' ) return `<div class="np"><div class="muted">Tap any ancestor or offspring to see their photos and details.${mine?' Tap an empty slot to add one.':''}</div></div>`;
       if(!n && mine) return nodeForm(sel,{});
       if(!n) return '';
-      return `<div class="np"><div class="npg">${galleryHTML(n,'n'+id+sel)}</div><div class="npb">
+      return `<div class="np"><div class="npg">${galleryHTML(n,'n'+id+sel)}${n.photos?.[0]?.credit?`<div class="cap">${creditHTML(n.photos[0])}</div>`:''}</div><div class="npb">
           <div class="muted">${isOff?`Offspring · ${n.year} season`:relName(sel)}</div><h3>${esc(n.name)} <small>${n.sex==='M'?'♂':n.sex==='F'?'♀':''}</small></h3>
           <div><b>${esc(morphOf(n))}</b></div>${n.traits?.length?`<div class="muted">${esc(n.traits.join(', '))}</div>`:''}
           <div class="muted">${esc(n.breeder||'')}${n.year&&!isOff?` · hatched ${n.year}`:''}</div>
@@ -178,7 +187,9 @@ function openProfile(kind, id, opts={}){
 
   box.addEventListener('click', e=>{
     const t=e.target.closest('[data-p],[data-node]'); if(!t) return;
-    if(t.dataset.node!=null){ sel = sel===t.dataset.node && t.dataset.node!=='' ? '' : t.dataset.node; draw(); return; }
+    if(t.dataset.node!=null){ sel = sel===t.dataset.node && t.dataset.node!=='' ? '' : t.dataset.node; draw();
+      if(sel && window.matchMedia && matchMedia('(max-width:600px)').matches) box.querySelector('.np')?.scrollIntoView({behavior:'smooth', block:'center'});
+      return; }
     const a=get(), p=t.dataset.p, gal=box.querySelector('.gbox .gal');
     if(p==='tab'){ tab=t.dataset.t; draw(); }
     else if(p==='gprev') stepGal(gal,-1); else if(p==='gnext') stepGal(gal,1);

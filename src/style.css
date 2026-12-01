@@ -358,3 +358,10 @@ option,optgroup{color:var(--ink);background-color:#fff}
 .obth img{width:100%;height:100%;object-fit:cover;display:block}
 .obth button{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:14px;line-height:22px}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
+
+/* stacked family tree on phones */
+.gengrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gens .tn{position:relative;height:auto;min-height:56px;padding:6px 8px 6px 5px}
+.gens .tt{width:44px;height:44px}
+.gens .tx small.rel{color:var(--ink3);font-size:10.5px}
+.gens .tn.unk{min-height:56px}

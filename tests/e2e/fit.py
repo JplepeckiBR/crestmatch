@@ -37,6 +37,9 @@ with sync_playwright() as p:
         pg.locator("#deck .card").last.locator("[data-act=info]").click(); pg.wait_for_timeout(250)
         for t in ["overview", "lineage", "health"]:
             pg.click(f".prof [data-p=tab][data-t={t}]"); pg.wait_for_timeout(120); check(f"profile/{t}")
+            if t == "lineage" and phone and w <= 600:
+                inner = pg.evaluate("()=>{const b=document.querySelector('.prof .pb');return b.scrollWidth-b.clientWidth}")
+                if inner > 0: fails.append(f"{w}x{h} family tree: {inner}px of sideways scrolling inside the profile")
         ctx.close()
     b.close()
 # 4. dark mode (OS / Claude viewer): native controls must not go white-on-white
