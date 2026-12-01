@@ -46,6 +46,8 @@ with sync_playwright() as p:
             pg.locator("button[data-act=choose]").first.click(); shot(pg, f"{name}-10-choose")
             for c in pg.locator(".scrim .ck").all(): c.check()
             pg.click(".scrim [data-act=confirm]"); shot(pg, f"{name}-11-chosen")
+            lead = pg.inner_text(".done .lead")
+            assert "undefined" not in lead and ("Pick of clutch" in lead or "Loan / lease" in lead), f"chosen terms missing: {lead!r}"
         # my geckos: photos, lineage, health
         pg.click("button[data-act=view][data-k=mine]"); shot(pg, f"{name}-12-mine")
         pg.locator("[data-act=mprof][data-t=overview].chip").first.click()

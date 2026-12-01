@@ -269,7 +269,7 @@ function chooseModal(id){
     <div class="foot"><button class="btn ghost" data-act="close">Cancel</button><button class="btn rust" data-act="confirm">Confirm partner</button></div></div></div>`);
   const cf=m.querySelector('[data-act=confirm]'); cf.disabled=true;
   m.querySelectorAll('.ck').forEach(c=>c.onchange=()=>{ cf.disabled=[...m.querySelectorAll('.ck')].some(x=>!x.checked); });
-  cf.onclick=()=>{ S.chosen[me().id]={lid:id, term:m.querySelector('input:checked').value}; save(); m.remove(); render(); };
+  cf.onclick=()=>{ S.chosen[me().id]={lid:id, term:m.querySelector('input[name=t]:checked').value}; save(); m.remove(); render(); };
 }
 let toastT; function toast(msg, good){ let t=$('#toast'); t.textContent=msg; t.style.background=good?'var(--like)':'var(--ink)'; t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('on'),2600); }
 
