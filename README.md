@@ -6,6 +6,8 @@
 
 ![Discover](media/discover.png)
 
+**Demo video (59 s, phone format):** [media/demo.mp4](media/demo.mp4)
+
 > Clickable prototype, labelled **Demo** in the app. Listings, breeders, health records and pedigrees are fictional, and owner replies are simulated.
 > The photos are real captive crested geckos, Creative Commons licensed from iNaturalist (see [CREDITS.md](CREDITS.md)).
 
