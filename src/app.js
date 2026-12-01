@@ -320,11 +320,13 @@ function onboard(first){
       <label class="wide">Main diet <span class="muted">(optional)</span><input id="ob-diet" placeholder="e.g. Pangea Watermelon + dubias"></label>
     </div>
     <label class="addph" style="height:44px;align-self:flex-start">+ Add photos (optional)<input type="file" id="ob-ph" accept="image/*" multiple hidden></label>
-    <div class="muted" id="ob-phn"></div>
+    <div id="ob-phn"></div>
     <div class="foot" style="flex-wrap:wrap"><button class="btn rust" id="ob-go">Start matching</button>${first?'<button class="btn ghost" data-act="close">Skip, explore with demo geckos</button>':'<button class="btn ghost" data-act="close">Cancel</button>'}</div>
   </div></div>`);
   let photos=[];
-  m.querySelector('#ob-ph').onchange=e=>readImages(e.target.files).then(ph=>{ photos.push(...ph); m.querySelector('#ob-phn').textContent=`${photos.length} photo${photos.length>1?'s':''} added`; });
+  const drawPh=()=>{ m.querySelector('#ob-phn').innerHTML = photos.length ? `<div class="obth">${photos.map((p,i)=>`<span><img src="${esc(p.src)}" alt=""><button type="button" data-rm="${i}" aria-label="Remove photo">×</button></span>`).join('')}</div>` : ''; };
+  m.querySelector('#ob-ph').onchange=e=>readImages(e.target.files).then(ph=>{ photos.push(...ph); drawPh(); e.target.value=''; });
+  m.querySelector('#ob-phn').onclick=e=>{ const b=e.target.closest('[data-rm]'); if(b){ photos.splice(+b.dataset.rm,1); drawPh(); } };
   m.querySelector('#ob-go').onclick=()=>{
     const name=m.querySelector('#ob-name').value.trim()||'My gecko';
     const genes={}; m.querySelectorAll('[data-ob]').forEach(sel=>{ if(sel.value!=='++') genes[sel.dataset.ob]=pickToDist(sel.dataset.ob,sel.value); });
@@ -377,11 +379,13 @@ function onboard(first){
       <label class="wide">Main diet <span class="muted">(optional)</span><input id="ob-diet" placeholder="e.g. Pangea Watermelon + dubias"></label>
     </div>
     <label class="addph" style="height:44px;align-self:flex-start">+ Add photos (optional)<input type="file" id="ob-ph" accept="image/*" multiple hidden></label>
-    <div class="muted" id="ob-phn"></div>
+    <div id="ob-phn"></div>
     <div class="foot" style="flex-wrap:wrap"><button class="btn rust" id="ob-go">Start matching</button>${first?'<button class="btn ghost" data-act="close">Skip, explore with demo geckos</button>':'<button class="btn ghost" data-act="close">Cancel</button>'}</div>
   </div></div>`);
   let photos=[];
-  m.querySelector('#ob-ph').onchange=e=>readImages(e.target.files).then(ph=>{ photos.push(...ph); m.querySelector('#ob-phn').textContent=`${photos.length} photo${photos.length>1?'s':''} added`; });
+  const drawPh=()=>{ m.querySelector('#ob-phn').innerHTML = photos.length ? `<div class="obth">${photos.map((p,i)=>`<span><img src="${esc(p.src)}" alt=""><button type="button" data-rm="${i}" aria-label="Remove photo">×</button></span>`).join('')}</div>` : ''; };
+  m.querySelector('#ob-ph').onchange=e=>readImages(e.target.files).then(ph=>{ photos.push(...ph); drawPh(); e.target.value=''; });
+  m.querySelector('#ob-phn').onclick=e=>{ const b=e.target.closest('[data-rm]'); if(b){ photos.splice(+b.dataset.rm,1); drawPh(); } };
   m.querySelector('#ob-go').onclick=()=>{
     const name=m.querySelector('#ob-name').value.trim()||'My gecko';
     const genes={}; m.querySelectorAll('[data-ob]').forEach(sel=>{ if(sel.value!=='++') genes[sel.dataset.ob]=pickToDist(sel.dataset.ob,sel.value); });
@@ -431,11 +435,13 @@ function onboard(first){
       <label class="wide">Main diet <span class="muted">(optional)</span><input id="ob-diet" placeholder="e.g. Pangea Watermelon + dubias"></label>
     </div>
     <label class="addph" style="height:44px;align-self:flex-start">+ Add photos (optional)<input type="file" id="ob-ph" accept="image/*" multiple hidden></label>
-    <div class="muted" id="ob-phn"></div>
+    <div id="ob-phn"></div>
     <div class="foot" style="flex-wrap:wrap"><button class="btn rust" id="ob-go">Start matching</button>${first?'<button class="btn ghost" data-act="close">Skip, explore with demo geckos</button>':'<button class="btn ghost" data-act="close">Cancel</button>'}</div>
   </div></div>`);
   let photos=[];
-  m.querySelector('#ob-ph').onchange=e=>readImages(e.target.files).then(ph=>{ photos.push(...ph); m.querySelector('#ob-phn').textContent=`${photos.length} photo${photos.length>1?'s':''} added`; });
+  const drawPh=()=>{ m.querySelector('#ob-phn').innerHTML = photos.length ? `<div class="obth">${photos.map((p,i)=>`<span><img src="${esc(p.src)}" alt=""><button type="button" data-rm="${i}" aria-label="Remove photo">×</button></span>`).join('')}</div>` : ''; };
+  m.querySelector('#ob-ph').onchange=e=>readImages(e.target.files).then(ph=>{ photos.push(...ph); drawPh(); e.target.value=''; });
+  m.querySelector('#ob-phn').onclick=e=>{ const b=e.target.closest('[data-rm]'); if(b){ photos.splice(+b.dataset.rm,1); drawPh(); } };
   m.querySelector('#ob-go').onclick=()=>{
     const name=m.querySelector('#ob-name').value.trim()||'My gecko';
     const genes={}; m.querySelectorAll('[data-ob]').forEach(sel=>{ if(sel.value!=='++') genes[sel.dataset.ob]=pickToDist(sel.dataset.ob,sel.value); });
